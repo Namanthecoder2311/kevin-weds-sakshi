@@ -65,8 +65,10 @@ export default function App() {
   return (
     <main className="paper">
       <Hero skip={skip} onOpen={startMusic} />
-      <Divider />
-      <Match />
+      {/* rises into the space under the names (sits above the pinned hero stage) */}
+      <div className="relative z-[1] pt-8">
+        <Match />
+      </div>
       <Divider />
       <Hearts />
       <Divider />

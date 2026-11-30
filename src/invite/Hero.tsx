@@ -63,6 +63,20 @@ export function Hero({ skip, onOpen }: { skip: boolean; onOpen: () => void }) {
   const bgBlurO = useTransform(k, [0, 0.6], [1, 0]);
   const textY = useTransform(textIn, [0, 1], [24, 0]);
 
+  // The pinned stage is a full screen tall, but the arch + names end well above its bottom.
+  // Pull the next section up into that empty space so the page flows straight on.
+  const namesRef = useRef<HTMLDivElement>(null);
+  const [gap, setGap] = useState(0);
+  useLayoutEffect(() => {
+    const el = namesRef.current;
+    if (!el) return;
+    const fit = () => setGap(Math.max(0, Math.round(h - (el.offsetTop + el.offsetHeight) - 8)));
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [h, archH]);
+
   useEffect(() => {
     document.body.style.overflow = opened ? '' : 'hidden';
     return () => {
@@ -86,7 +100,7 @@ export function Hero({ skip, onOpen }: { skip: boolean; onOpen: () => void }) {
   const line = (d: number) => ({ style: { opacity: textIn, y: textY }, transition: { delay: d } });
 
   return (
-    <div ref={ref} className="relative" style={{ height: '260svh' }}>
+    <div ref={ref} className="relative" style={{ height: '260svh', marginBottom: -gap }}>
       {mode === '3d' && !revealed && <Opening3D onOpen={open} onDone={onRevealed} onFail={() => setMode('css')} />}
       <div className="paper sticky top-0 h-[100svh] overflow-hidden">
         {/* wide screens: blurred painting fills the sides while it's full screen */}
@@ -143,7 +157,7 @@ export function Hero({ skip, onOpen }: { skip: boolean; onOpen: () => void }) {
 
 
         {/* names appear beneath the arch */}
-        <div className="absolute inset-x-0 px-6 text-center" style={{ top: archTop + archH + h * 0.025 }}>
+        <div ref={namesRef} className="absolute inset-x-0 px-6 text-center" style={{ top: archTop + archH + h * 0.025 }}>
           <motion.p className="caps-label text-[0.82rem]! text-[#7a5a32]" {...line(0)}>
             The wedding of
           </motion.p>
