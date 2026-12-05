@@ -235,7 +235,7 @@ function drawMonogram(x: CanvasRenderingContext2D, S: number, monogram: string, 
   diamond(c + S * 0.225, S * 0.014);
 }
 
-export function sealTextures(symbol: HTMLImageElement | null, monogram: string) {
+export function sealTextures(monogram: string) {
   const S = 512;
   const [c, x] = canvas(S, S);
   const g = x.createRadialGradient(S * 0.38, S * 0.32, 10, S / 2, S / 2, S * 0.55);
@@ -245,40 +245,22 @@ export function sealTextures(symbol: HTMLImageElement | null, monogram: string) 
   g.addColorStop(1, '#7f5a0c');
   x.fillStyle = g;
   x.fillRect(0, 0, S, S);
-  // the KS symbol, drawn in its own colours onto the gold disc
-  const w = S * 0.8;
-  const h = symbol ? (w * symbol.naturalHeight) / symbol.naturalWidth : 0;
-  if (symbol) {
-    x.drawImage(symbol, (S - w) / 2, (S - h) / 2, w, h);
-  }
   // engraved: light rim up-left, shadow down-right, then the ink
-  if (!symbol) {
-    x.save();
-    x.translate(-2.5, -2.5);
-    drawMonogram(x, S, monogram, 'rgba(255,246,210,0.85)');
-    x.restore();
-    x.save();
-    x.translate(3, 3);
-    drawMonogram(x, S, monogram, 'rgba(70,42,4,0.75)');
-    x.restore();
-    drawMonogram(x, S, monogram, '#8a5e0e');
-  }
+  x.save();
+  x.translate(-2.5, -2.5);
+  drawMonogram(x, S, monogram, 'rgba(255,246,210,0.85)');
+  x.restore();
+  x.save();
+  x.translate(3, 3);
+  drawMonogram(x, S, monogram, 'rgba(70,42,4,0.75)');
+  x.restore();
+  drawMonogram(x, S, monogram, '#8a5e0e');
 
   const [b, bx] = canvas(S, S);
   bx.fillStyle = '#000';
   bx.fillRect(0, 0, S, S);
   bx.filter = 'blur(1.5px)';
-  if (symbol) {
-    // bump map: the symbol's silhouette, so its strokes stand proud of the gold
-    const [m, mx] = canvas(S, S);
-    mx.drawImage(symbol, (S - w) / 2, (S - h) / 2, w, h);
-    mx.globalCompositeOperation = 'source-in';
-    mx.fillStyle = '#fff';
-    mx.fillRect(0, 0, S, S);
-    bx.drawImage(m, 0, 0);
-  } else {
-    drawMonogram(bx, S, monogram, '#fff');
-  }
+  drawMonogram(bx, S, monogram, '#fff');
   return { map: tex(c), bumpMap: tex(b, false) };
 }
 

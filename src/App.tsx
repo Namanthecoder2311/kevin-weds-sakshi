@@ -1,9 +1,8 @@
-import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import { useEffect, useRef, useState } from 'react';
 import { Hero } from './invite/Hero';
 import { Celebrations, Divider, DressCode, Families, Hearts, Match, ThankYou, Venue, WeddingDay, Welcome } from './invite/Sections';
 import { Gallery } from './invite/Gallery';
-import { CatchGame, Credits, Quiz, StoryReel } from './invite/Fun';
 import { MUSIC, MUSIC_TITLE } from './invite/config';
 
 export default function App() {
@@ -13,9 +12,6 @@ export default function App() {
   const [playing, setPlaying] = useState(false);
   const [hasMusic, setHasMusic] = useState(false);
   const [nowPlaying, setNowPlaying] = useState(false);
-  // the "reel" progress line along the top of the screen
-  const { scrollYProgress } = useScroll();
-  const reel = useSpring(scrollYProgress, { stiffness: 120, damping: 24, restDelta: 0.001 });
 
   // only show the music button when a song has actually been added
   useEffect(() => {
@@ -76,12 +72,6 @@ export default function App() {
       <Divider />
       <Hearts />
       <Divider />
-      <StoryReel />
-      <Divider />
-      <Quiz />
-      <Divider />
-      <CatchGame />
-      <Divider />
       <Celebrations />
       <Divider />
       <Families />
@@ -95,11 +85,7 @@ export default function App() {
       <Gallery />
       <Divider />
       <Welcome />
-      <Credits />
       <ThankYou />
-
-      <motion.div className="reel-bar" style={{ scaleX: reel }} aria-hidden />
-      <div className="film-grain" aria-hidden />
 
       <div className="pointer-events-none fixed inset-0 z-30 overflow-hidden" aria-hidden>
         {Array.from({ length: 14 }, (_, i) => (

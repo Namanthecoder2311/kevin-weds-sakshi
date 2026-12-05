@@ -1,5 +1,6 @@
 // Gold-foil ornaments, line icons and the wax seal. All original vector art.
 import { useId } from 'react';
+import { COUPLE } from './config';
 
 /** Gold foil gradient, shared via <defs>. */
 export function FoilDefs({ id }: { id: string }) {
@@ -94,9 +95,8 @@ export function WaxSeal({ className, tone = 'red' }: { className?: string; tone?
           <stop offset="1" stopColor={gold ? '#7f5a0c' : '#560818'} />
         </radialGradient>
         <radialGradient id={`${id}i`} cx="62%" cy="68%" r="75%">
-          {/* the centre stays maroon in both tones, so the symbol's white leaves read clearly */}
-          <stop offset="0" stopColor="#c02a43" />
-          <stop offset="1" stopColor="#82122a" />
+          <stop offset="0" stopColor={gold ? '#f7d36a' : '#c02a43'} />
+          <stop offset="1" stopColor={gold ? '#b8861c' : '#82122a'} />
         </radialGradient>
         <FoilDefs id={`${id}f`} />
       </defs>
@@ -104,8 +104,17 @@ export function WaxSeal({ className, tone = 'red' }: { className?: string; tone?
       <circle cx="50" cy="50" r="33" fill={`url(#${id}i)`} />
       <circle cx="50" cy="50" r="33" fill="none" stroke={gold ? '#7f5a0c' : '#5a0717'} strokeWidth="1.6" opacity="0.6" />
       <circle cx="50" cy="50" r="29" fill="none" stroke={gold ? '#fff3c4' : '#f08a98'} strokeOpacity="0.35" strokeWidth="0.8" />
-      {/* the KS symbol, placed on the wax */}
-      <image href="/ks-symbol.png" x="23.5" y="25.6" width="53" height="49.2" opacity={gold ? 0.95 : 1} />
+      {/* royal monogram: serif S | K with a fine divider */}
+      <g fill={gold ? '#7a520c' : `url(#${id}f)`} stroke={gold ? '#fff0c0' : '#5a0717'} strokeWidth="0.3">
+        <text x="38.5" y="58.6" textAnchor="middle" fontFamily="'Cormorant Garamond', Georgia, serif" fontWeight="700" fontSize="25">
+          {COUPLE.monogram[0]}
+        </text>
+        <text x="61.5" y="58.6" textAnchor="middle" fontFamily="'Cormorant Garamond', Georgia, serif" fontWeight="700" fontSize="25">
+          {COUPLE.monogram[1]}
+        </text>
+        <rect x="49.55" y="38" width="0.9" height="24" stroke="none" />
+        <path d="M50 34.6 l1.6 2.2 l-1.6 2.2 l-1.6 -2.2z M50 60.8 l1.6 2.2 l-1.6 2.2 l-1.6 -2.2z" stroke="none" />
+      </g>
       <path d="M22 32 Q32 18 52 15" stroke={gold ? '#fffbe6' : '#ffd0d6'} strokeOpacity="0.5" strokeWidth="3" strokeLinecap="round" fill="none" />
     </svg>
   );

@@ -185,23 +185,3 @@ export const ART = {
 };
 
 export const THANK_YOU = 'Your love, blessings & presence mean the world to us. Thank you for being a part of our forever.';
-
-/** The story reel: four “scenes” told like a film. ✏️ Replace these lines with your own story. */
-export const STORY: { title: string; line: string }[] = [
-  { title: 'The Plot Twist', line: 'Nobody planned this. Destiny just got a little creative.' },
-  { title: 'The Chase', line: 'Some stories are written in one glance. Ours needed a few more pages.' },
-  { title: 'The Big Question', line: 'The question was asked, and the answer was the easiest one of all.' },
-  { title: 'Coming Soon', line: 'Two families, one stage, and you: our favourite supporting cast.' },
-];
-
-/** End credits, rolled as you scroll. ✏️ Edit freely. */
-export const CREDITS: { role: string; names: string[] }[] = [
-  { role: 'Starring', names: [`${COUPLE.bride} & ${COUPLE.groom}`] },
-  { role: 'Introducing', names: ['the Satra & Gala families'] },
-  { role: 'Special appearances', names: ['Bharat Kunj', 'Celebration Lawn'] },
-  { role: 'Original score', names: [MUSIC_TITLE] },
-  { role: 'Dance direction', names: ['Everyone, immediately'] },
-  { role: 'Food', names: ['Every family kitchen, all at once'] },
-  { role: 'Rated', names: ['∞ for love'] },
-  { role: 'Please silence your phones', names: ['Except for the photos'] },
-];

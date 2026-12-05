@@ -196,7 +196,7 @@ export async function createPalace(canvas: HTMLCanvasElement, opts: { cover: str
   const frontR = faceMat({ map: mirror(dt.map), bumpMap: mirror(dt.bumpMap), metalnessMap: mirror(dt.metalnessMap), roughnessMap: mirror(dt.roughnessMap) });
   const doorGeo = new THREE.BoxGeometry(DOOR_W, DOOR_H, DOOR_T);
 
-  const sealTex = sealTextures(await loadImage('/ks-symbol.png').catch(() => null), opts.monogram);
+  const sealTex = sealTextures(opts.monogram);
   const R = 0.34;
   sealTex.map.repeat.set(1 / (2 * R), 1 / (2 * R));
   sealTex.map.offset.set(0.5, 0.5);
