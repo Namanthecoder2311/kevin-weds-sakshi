@@ -215,3 +215,32 @@
   from { box-shadow: 0 0 0 0 rgba(231, 201, 119, 0.7); }
   to { box-shadow: 0 0 0 14px rgba(231, 201, 119, 0); }
 }
+
+/* ── cinematic finish: film grain over everything, a reel progress line on top ── */
+.film-grain {
+  position: fixed;
+  inset: -20%;
+  z-index: 35;
+  pointer-events: none;
+  opacity: 0.1;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='.6'/></svg>");
+  animation: grain 0.7s steps(4) infinite;
+}
+@keyframes grain {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(-2%, 1.5%); }
+  50% { transform: translate(1.5%, -2%); }
+  75% { transform: translate(-1%, -1%); }
+  100% { transform: translate(0, 0); }
+}
+.reel-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 45;
+  transform-origin: 0% 50%;
+  background: linear-gradient(90deg, #a77b2c, #fff1c4, #9c1f45);
+}
