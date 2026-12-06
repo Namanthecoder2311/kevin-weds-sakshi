@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Hero } from './invite/Hero';
 import { Celebrations, Divider, DressCode, Families, Hearts, Match, ThankYou, Venue, WeddingDay, Welcome } from './invite/Sections';
 import { Gallery } from './invite/Gallery';
+import { Trailer } from './invite/Trailer';
 import { MUSIC, MUSIC_TITLE } from './invite/config';
 
 export default function App() {
@@ -12,6 +13,8 @@ export default function App() {
   const [playing, setPlaying] = useState(false);
   const [hasMusic, setHasMusic] = useState(false);
   const [nowPlaying, setNowPlaying] = useState(false);
+  // the movie-trailer intro plays first; "Play the trailer" goes straight to the doors
+  const [trailerDone, setTrailerDone] = useState(skip);
 
   // only show the music button when a song has actually been added
   useEffect(() => {
@@ -35,7 +38,7 @@ export default function App() {
 
   const startMusic = () => {
     const a = audio.current;
-    if (!hasMusic || !a) return;
+    if (!hasMusic || !a || !a.paused) return;
     a.volume = 0;
     void a
       .play()
@@ -64,7 +67,16 @@ export default function App() {
 
   return (
     <main className="paper">
-      <Hero skip={skip} onOpen={startMusic} />
+      {!skip && (
+        <Trailer
+          onPlay={() => {
+            setTrailerDone(true);
+            // the tap is the gesture browsers need before music may play
+            startMusic();
+          }}
+        />
+      )}
+      <Hero skip={skip} onOpen={startMusic} autoOpen={trailerDone && !skip} />
       {/* rises into the space under the names (sits above the pinned hero stage) */}
       <div className="relative z-[1] pt-8">
         <Match />

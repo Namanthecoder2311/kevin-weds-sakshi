@@ -24,6 +24,12 @@ export const COUPLE = {
 
 /** Top of the family card (from the printed Gujarati card, in English). */
 export const INVOCATIONS = ['Shree Ambhai Namah', 'Shree Ganeshay Namah', 'Shree Mahaviray Namah'];
+/** Gujarati blessings above the palace doors (left, centre, right). */
+export const BLESSINGS = ['શ્રી અંબે મા', 'શ્રી ગણેશાય નમઃ', 'શ્રી મહાવીરાય નમઃ'];
+
+/** Movie-trailer title cards shown before the doors, then the “Play the trailer” button. */
+export const TRAILER = ['A Sakshi Production', 'Starring Kevin', 'Sakshi & Kevin', 'Coming soon to your hearts'];
+
 export const GANESH_VERSE = [
   ['Shree Gauri Nandan Ganesh,', 'Shree Brahma, Vishnu, Mahesh,'],
   ['please grace us with Riddhi & Siddhi,', 'please grace us with all your family.'],

@@ -6,6 +6,17 @@
   --font-display: "Cormorant Garamond", Georgia, serif;
   --font-sans: "Jost", system-ui, sans-serif;
   --font-deva: "Tiro Devanagari Hindi", "Cormorant Garamond", serif;
+  --font-guj: "Noto Serif Gujarati", "Cormorant Garamond", serif;
+  --font-trailer: "Bebas Neue", "Oswald", Impact, sans-serif;
+  --font-mono2: "Space Mono", ui-monospace, monospace;
+}
+
+/* trailer titles: warm cream with a faint maroon bloom, like a projected title card */
+.trailer-title {
+  text-shadow:
+    0 0 18px rgba(120, 20, 45, 0.85),
+    0 0 46px rgba(90, 10, 30, 0.6);
+  text-wrap: balance;
 }
 
 @layer base {

@@ -3,8 +3,9 @@
 // golden light pours through the gap and gold dust bursts out.
 import { AnimatePresence, motion } from 'framer-motion';
 import { COUPLE } from './config';
-import { GuestPlaque } from './GuestPlaque';
-import { Mandala, WaxSeal } from './ornaments';
+import { Blessings, GuestPlaque } from './GuestPlaque';
+import { Mandala } from './ornaments';
+import { SkSeal } from './SkEmblem';
 
 const EASE = [0.4, 0.05, 0.3, 1] as const;
 
@@ -110,15 +111,15 @@ function Door({ side, open }: { side: 'left' | 'right'; open: boolean }) {
         className="absolute inset-y-0 w-[10px] bg-[linear-gradient(90deg,#3c0714,#7a5418,#3c0714)]"
         style={{ [left ? 'right' : 'left']: -5, transform: 'rotateY(90deg)' }}
       />
-      {/* this door's half of the wax seal */}
+      {/* this door's half of the SK seal */}
       <motion.div
-        className="absolute top-1/2 z-10 w-[clamp(92px,26vw,132px)]"
-        style={{ [left ? 'right' : 'left']: 'calc(clamp(92px,26vw,132px) / -2)', y: '-50%', clipPath: left ? 'inset(0 50% 0 0)' : 'inset(0 0 0 50%)' }}
+        className="absolute top-1/2 z-10 w-[clamp(112px,32vw,168px)]"
+        style={{ [left ? 'right' : 'left']: 'calc(clamp(112px,32vw,168px) / -2)', y: '-50%' }}
         initial={false}
         animate={open ? { x: left ? -6 : 6, rotate: left ? -8 : 8 } : { x: 0, rotate: 0 }}
         transition={{ duration: 0.35, ease: 'easeOut' }}
       >
-        <WaxSeal tone="gold" className="w-full drop-shadow-[0_10px_14px_rgba(0,0,0,0.55)]" />
+        <SkSeal half={side} className="w-full drop-shadow-[0_10px_14px_rgba(0,0,0,0.55)]" />
       </motion.div>
     </motion.div>
   );
@@ -169,16 +170,14 @@ export function Doors({ open, onOpen, skip }: { open: boolean; onOpen: () => voi
         {!open && (
           <motion.div className="absolute inset-0 z-[5]" exit={{ opacity: 0 }} transition={{ duration: 0.4 }}>
             <div className="absolute inset-x-[8%] top-[4.5%] flex flex-col items-center text-center">
-              <p className="rounded-full border border-[#d6ad5c]/70 bg-[#3c0714]/70 px-5 py-1.5 font-deva text-[clamp(0.95rem,4vw,1.3rem)] text-[#f3d98e] shadow-[0_6px_16px_rgba(0,0,0,0.4)] backdrop-blur-sm">
-                ॥ श्री गणेशाय नमः ॥
-              </p>
+              <Blessings />
               <GuestPlaque />
             </div>
             {/* invisible hit area over the seal */}
             <button
               onClick={onOpen}
               aria-label="Open the invitation"
-              className="absolute top-1/2 left-1/2 h-[clamp(92px,26vw,132px)] w-[clamp(92px,26vw,132px)] -translate-x-1/2 -translate-y-1/2 rounded-full"
+              className="absolute top-1/2 left-1/2 h-[clamp(112px,32vw,168px)] w-[clamp(112px,32vw,168px)] -translate-x-1/2 -translate-y-1/2 rounded-full"
             >
               <motion.span
                 className="absolute inset-[-14%] rounded-full border-2 border-[#f3d98e]/70"
@@ -186,7 +185,7 @@ export function Doors({ open, onOpen, skip }: { open: boolean; onOpen: () => voi
                 transition={{ repeat: Infinity, duration: 1.8, ease: 'easeOut' }}
               />
             </button>
-            <div className="absolute inset-x-0 top-[calc(50%+clamp(60px,16vw,84px))] flex flex-col items-center">
+            <div className="absolute inset-x-0 top-[calc(50%+clamp(70px,19vw,100px))] flex flex-col items-center">
               <button
                 onClick={onOpen}
                 className="rounded-full bg-[#fffaf2]/95 px-7 py-2.5 font-script text-[clamp(1.5rem,6vw,2rem)] leading-none text-[#4a1a24] shadow-[0_10px_26px_rgba(0,0,0,0.45)]"

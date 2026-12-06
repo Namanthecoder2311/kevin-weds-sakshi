@@ -1,5 +1,6 @@
 // Procedural canvas textures for the 3D palace doors, seal, marble and jali.
 import * as THREE from 'three';
+import { SEAL_R, SK_COLORS, SK_LEAVES, SK_MONO, SK_WREATH } from '../skLogo';
 
 const canvas = (w: number, h: number) => {
   const c = document.createElement('canvas');
@@ -195,73 +196,106 @@ export function doorTextures() {
   return { map: tex(col), bumpMap: tex(bump, false), metalnessMap: tex(met, false), roughnessMap: tex(rou, false) };
 }
 
-/** Royal monogram for the seal: serif capitals with a fine divider, engraved into the gold. */
-function drawMonogram(x: CanvasRenderingContext2D, S: number, monogram: string, ink: string, rings = true) {
-  const a = monogram[0];
-  const b = monogram[monogram.length - 1];
+/**
+ * The door seal: the couple's SK logo (exact traced vectors) set as enamel inside a gold bezel.
+ * The canvas square spans the seal's diameter.
+ */
+export function sealTextures() {
+  const S = 1024;
   const c = S / 2;
-  if (rings) {
-    x.strokeStyle = ink;
-    x.lineWidth = S * 0.016;
+  const inner = S * 0.405; // radius of the enamel medallion
+  const k = inner / SEAL_R; // logo units → canvas px
+  const logo = (x: CanvasRenderingContext2D, paint: (mono: Path2D, leaves: Path2D) => void) => {
+    x.save();
     x.beginPath();
-    x.arc(c, c, S * 0.345, 0, Math.PI * 2);
-    x.stroke();
-    x.lineWidth = S * 0.006;
-    x.beginPath();
-    x.arc(c, c, S * 0.31, 0, Math.PI * 2);
-    x.stroke();
-  }
-  x.fillStyle = ink;
-  x.font = `700 ${S * 0.27}px "Cormorant Garamond", Georgia, serif`;
-  x.textAlign = 'center';
-  x.textBaseline = 'alphabetic';
-  const base = c + S * 0.092;
-  x.fillText(a, c - S * 0.118, base);
-  x.fillText(b, c + S * 0.122, base);
-  // fine divider with diamonds
-  x.fillRect(c - S * 0.004, c - S * 0.125, S * 0.008, S * 0.25);
-  const diamond = (y: number, r: number) => {
-    x.beginPath();
-    x.moveTo(c, y - r);
-    x.lineTo(c + r * 0.7, y);
-    x.lineTo(c, y + r);
-    x.lineTo(c - r * 0.7, y);
-    x.closePath();
-    x.fill();
+    x.arc(c, c, inner, 0, Math.PI * 2);
+    x.clip();
+    x.translate(c - SK_WREATH.cx * k, c - SK_WREATH.cy * k);
+    x.scale(k, k);
+    paint(new Path2D(SK_MONO), new Path2D(SK_LEAVES));
+    x.restore();
   };
-  diamond(c - S * 0.14, S * 0.022);
-  diamond(c + S * 0.14, S * 0.022);
-  diamond(c - S * 0.225, S * 0.014);
-  diamond(c + S * 0.225, S * 0.014);
-}
 
-export function sealTextures(monogram: string) {
-  const S = 512;
-  const [c, x] = canvas(S, S);
-  const g = x.createRadialGradient(S * 0.38, S * 0.32, 10, S / 2, S / 2, S * 0.55);
+  // colour
+  const [col, x] = canvas(S, S);
+  const g = x.createRadialGradient(S * 0.36, S * 0.3, 10, c, c, S * 0.56);
   g.addColorStop(0, '#fff3c4');
   g.addColorStop(0.35, '#ecc24c');
   g.addColorStop(0.8, '#b8861c');
   g.addColorStop(1, '#7f5a0c');
   x.fillStyle = g;
   x.fillRect(0, 0, S, S);
-  // engraved: light rim up-left, shadow down-right, then the ink
-  x.save();
-  x.translate(-2.5, -2.5);
-  drawMonogram(x, S, monogram, 'rgba(255,246,210,0.85)');
-  x.restore();
-  x.save();
-  x.translate(3, 3);
-  drawMonogram(x, S, monogram, 'rgba(70,42,4,0.75)');
-  x.restore();
-  drawMonogram(x, S, monogram, '#8a5e0e');
+  // engraved rings in the bezel
+  x.strokeStyle = 'rgba(110,74,8,0.75)';
+  x.lineWidth = S * 0.006;
+  x.beginPath();
+  x.arc(c, c, S * 0.462, 0, Math.PI * 2);
+  x.stroke();
+  x.strokeStyle = 'rgba(255,244,200,0.7)';
+  x.lineWidth = S * 0.004;
+  x.beginPath();
+  x.arc(c, c, S * 0.468, 0, Math.PI * 2);
+  x.stroke();
+  x.fillStyle = '#5e420a';
+  x.beginPath();
+  x.arc(c, c, inner + S * 0.008, 0, Math.PI * 2);
+  x.fill();
+  // the enamel sky (a shade deeper than the artwork: the hall's warm key light brightens it back)
+  const sky = x.createLinearGradient(0, c - inner, 0, c + inner);
+  sky.addColorStop(0, '#9ea9d3');
+  sky.addColorStop(1, '#b4bfdf');
+  x.fillStyle = sky;
+  x.beginPath();
+  x.arc(c, c, inner, 0, Math.PI * 2);
+  x.fill();
+  logo(x, (mono, leaves) => {
+    x.fillStyle = SK_COLORS.leaves;
+    x.fill(leaves, 'evenodd');
+    x.fillStyle = '#8c1553';
+    x.fill(mono, 'evenodd');
+  });
+  // a soft inner shadow where the enamel meets the gold
+  const v = x.createRadialGradient(c, c, inner * 0.82, c, c, inner);
+  v.addColorStop(0, 'rgba(40,25,5,0)');
+  v.addColorStop(1, 'rgba(40,25,5,0.3)');
+  x.fillStyle = v;
+  x.beginPath();
+  x.arc(c, c, inner, 0, Math.PI * 2);
+  x.fill();
 
-  const [b, bx] = canvas(S, S);
-  bx.fillStyle = '#000';
+  // relief: raised bezel, flat enamel, monogram and leaves standing slightly proud
+  const [bump, bx] = canvas(S, S);
+  bx.fillStyle = '#fff';
   bx.fillRect(0, 0, S, S);
-  bx.filter = 'blur(1.5px)';
-  drawMonogram(bx, S, monogram, '#fff');
-  return { map: tex(c), bumpMap: tex(b, false) };
+  bx.fillStyle = '#6a6a6a';
+  bx.beginPath();
+  bx.arc(c, c, inner, 0, Math.PI * 2);
+  bx.fill();
+  bx.filter = 'blur(1.2px)';
+  logo(bx, (mono, leaves) => {
+    bx.fillStyle = '#8a8a8a';
+    bx.fill(leaves, 'evenodd');
+    bx.fillStyle = '#9c9c9c';
+    bx.fill(mono, 'evenodd');
+  });
+
+  // gold is metal; the enamel is not
+  const [met, mx] = canvas(S, S);
+  mx.fillStyle = '#fff';
+  mx.fillRect(0, 0, S, S);
+  mx.fillStyle = '#000';
+  mx.beginPath();
+  mx.arc(c, c, inner, 0, Math.PI * 2);
+  mx.fill();
+  const [rou, rx] = canvas(S, S);
+  rx.fillStyle = '#4d4d4d';
+  rx.fillRect(0, 0, S, S);
+  rx.fillStyle = '#c8c8c8';
+  rx.beginPath();
+  rx.arc(c, c, inner, 0, Math.PI * 2);
+  rx.fill();
+
+  return { map: tex(col), bumpMap: tex(bump, false), metalnessMap: tex(met, false), roughnessMap: tex(rou, false) };
 }
 
 export function marbleTexture() {

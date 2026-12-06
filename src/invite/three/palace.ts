@@ -196,13 +196,25 @@ export async function createPalace(canvas: HTMLCanvasElement, opts: { cover: str
   const frontR = faceMat({ map: mirror(dt.map), bumpMap: mirror(dt.bumpMap), metalnessMap: mirror(dt.metalnessMap), roughnessMap: mirror(dt.roughnessMap) });
   const doorGeo = new THREE.BoxGeometry(DOOR_W, DOOR_H, DOOR_T);
 
-  const sealTex = sealTextures(opts.monogram);
-  const R = 0.34;
-  sealTex.map.repeat.set(1 / (2 * R), 1 / (2 * R));
-  sealTex.map.offset.set(0.5, 0.5);
-  sealTex.bumpMap.repeat.copy(sealTex.map.repeat);
-  sealTex.bumpMap.offset.copy(sealTex.map.offset);
-  const sealFace = new THREE.MeshStandardMaterial({ map: sealTex.map, bumpMap: sealTex.bumpMap, bumpScale: 4, metalness: 0.9, roughness: 0.3 });
+  const sealTex = sealTextures();
+  const R = 0.47;
+  for (const t of [sealTex.map, sealTex.bumpMap, sealTex.metalnessMap, sealTex.roughnessMap]) {
+    t.repeat.set(1 / (2 * R), 1 / (2 * R));
+    t.offset.set(0.5, 0.5);
+  }
+  const sealFace = new THREE.MeshStandardMaterial({
+    map: sealTex.map,
+    bumpMap: sealTex.bumpMap,
+    bumpScale: 1.5,
+    metalnessMap: sealTex.metalnessMap,
+    roughnessMap: sealTex.roughnessMap,
+    metalness: 1,
+    roughness: 1,
+    // a little self-light so the logo keeps its true colours in the candle-lit hall
+    emissive: '#ffffff',
+    emissiveMap: sealTex.map,
+    emissiveIntensity: 0.1,
+  });
   const sealSide = new THREE.MeshStandardMaterial({ color: '#b8861c', metalness: 0.9, roughness: 0.4 });
 
   const makeDoor = (side: 'left' | 'right') => {
@@ -217,7 +229,7 @@ export async function createPalace(canvas: HTMLCanvasElement, opts: { cover: str
     knock.pivot.position.set(side === 'left' ? DOOR_W - 0.14 : -DOOR_W + 0.14, 0.52, DOOR_T / 2 + 0.035);
     hinge.add(knock.pivot);
     const half = new THREE.Mesh(sealHalf(side, R), [sealFace, sealSide]);
-    half.position.set(side === 'left' ? DOOR_W : -DOOR_W, -0.05, DOOR_T / 2 + 0.005);
+    half.position.set(side === 'left' ? DOOR_W : -DOOR_W, -0.12, DOOR_T / 2 + 0.005);
     hinge.add(half);
     scene.add(hinge);
     return { hinge, half, ring: knock.ring };

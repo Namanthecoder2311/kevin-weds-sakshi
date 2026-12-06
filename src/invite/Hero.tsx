@@ -23,7 +23,7 @@ function useViewport() {
 
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 
-export function Hero({ skip, onOpen }: { skip: boolean; onOpen: () => void }) {
+export function Hero({ skip, onOpen, autoOpen = false }: { skip: boolean; onOpen: () => void; autoOpen?: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
   const { w, h } = useViewport();
   const hasArt = useImage(ART.cover);
@@ -92,6 +92,14 @@ export function Hero({ skip, onOpen }: { skip: boolean; onOpen: () => void }) {
     onOpen();
     if (mode === 'css') setTimeout(() => setSettled(true), 3200);
   };
+  // CSS doors: after the trailer, open by themselves too
+  const openRef = useRef(open);
+  openRef.current = open;
+  useEffect(() => {
+    if (!autoOpen || mode !== 'css') return;
+    const t = window.setTimeout(() => openRef.current(), 2400);
+    return () => clearTimeout(t);
+  }, [autoOpen, mode]);
   const onRevealed = () => {
     setRevealed(true);
     setTimeout(() => setSettled(true), 1400);
@@ -101,7 +109,7 @@ export function Hero({ skip, onOpen }: { skip: boolean; onOpen: () => void }) {
 
   return (
     <div ref={ref} className="relative" style={{ height: '260svh', marginBottom: -gap }}>
-      {mode === '3d' && !revealed && <Opening3D onOpen={open} onDone={onRevealed} onFail={() => setMode('css')} />}
+      {mode === '3d' && !revealed && <Opening3D onOpen={open} onDone={onRevealed} onFail={() => setMode('css')} autoOpen={autoOpen} />}
       <div className="paper sticky top-0 h-[100svh] overflow-hidden">
         {/* wide screens: blurred painting fills the sides while it's full screen */}
         <motion.div className="absolute inset-0" style={{ opacity: bgBlurO }}>

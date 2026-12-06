@@ -3,9 +3,9 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { useEffect, useRef, useState } from 'react';
 import { ART, COUPLE } from '../config';
-import { WaxSeal } from '../ornaments';
+import { SkSeal } from '../SkEmblem';
 import type { Palace } from './palace';
-import { GuestPlaque } from '../GuestPlaque';
+import { Blessings, GuestPlaque } from '../GuestPlaque';
 
 export function webglAvailable() {
   try {
@@ -16,7 +16,7 @@ export function webglAvailable() {
   }
 }
 
-export function Opening3D({ onOpen, onDone, onFail }: { onOpen: () => void; onDone: () => void; onFail: () => void }) {
+export function Opening3D({ onOpen, onDone, onFail, autoOpen = false }: { onOpen: () => void; onDone: () => void; onFail: () => void; autoOpen?: boolean }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const palace = useRef<Palace | null>(null);
   const [ready, setReady] = useState(false);
@@ -55,6 +55,14 @@ export function Opening3D({ onOpen, onDone, onFail }: { onOpen: () => void; onDo
     palace.current?.open();
     onOpen();
   };
+  // after the trailer: a moment to take in the doors and blessings, then they open by themselves
+  const openRef = useRef(open);
+  openRef.current = open;
+  useEffect(() => {
+    if (!autoOpen || !ready) return;
+    const t = window.setTimeout(() => openRef.current(), 2400);
+    return () => clearTimeout(t);
+  }, [autoOpen, ready]);
 
   return (
     <motion.div
@@ -72,7 +80,7 @@ export function Opening3D({ onOpen, onDone, onFail }: { onOpen: () => void; onDo
         {!ready && (
           <motion.div className="absolute inset-0 grid place-items-center bg-[#140306]" exit={{ opacity: 0, scale: 1.15 }} transition={{ duration: 0.35 }}>
             <motion.div animate={{ scale: [1, 1.06, 1], opacity: [0.7, 1, 0.7] }} transition={{ repeat: Infinity, duration: 1.8 }}>
-              <WaxSeal tone="gold" className="w-24" />
+              <SkSeal className="w-28 drop-shadow-[0_10px_24px_rgba(0,0,0,0.6)]" />
             </motion.div>
           </motion.div>
         )}
@@ -83,9 +91,7 @@ export function Opening3D({ onOpen, onDone, onFail }: { onOpen: () => void; onDo
         {ready && !opened && (
           <motion.div className="pointer-events-none absolute inset-0" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.6 }}>
             <div className="absolute inset-x-0 top-[5svh] flex flex-col items-center px-6 text-center">
-              <p className="rounded-full border border-[#d6ad5c]/60 bg-[#2a0610]/70 px-5 py-1.5 font-deva text-[clamp(0.95rem,4vw,1.3rem)] text-[#f3d98e] shadow-[0_6px_16px_rgba(0,0,0,0.5)] backdrop-blur-sm">
-                ॥ श्री गणेशाय नमः ॥
-              </p>
+              <Blessings />
               <GuestPlaque />
             </div>
             <div className="absolute inset-x-0 bottom-[7svh] flex flex-col items-center">
