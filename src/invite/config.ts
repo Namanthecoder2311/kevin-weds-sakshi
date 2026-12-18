@@ -1,71 +1,119 @@
 // ─────────────────────────────────────────────────────────────
 //  ALL INVITATION TEXT LIVES HERE.
 //  Lines marked ✏️ are placeholders — replace with the real details.
-//  The wedding date is intentionally NOT shown anywhere (Sakshi’s wish).
 // ─────────────────────────────────────────────────────────────
 
 export const COUPLE = {
   bride: 'Sakshi',
   groom: 'Kevin',
   monogram: ['S', 'K'] as const,
-  brideFamily: [
-    'Granddaughter of Vimlaben Vasanji Satra',
-    'Daughter of Mrs. Anita Satra & Mr. Ashwin Satra',
-    'Village – Gundala',
-    'Presently – Vile Parle',
-  ],
-  groomFamily: [
-    'Grandson of Zaverben Champshi Gala',
-    'Son of Smt. Pragna Gala and Late Mr. Haresh Gala',
-    'Village – Toda',
-    'Presently – Vile Parle',
-  ],
 };
 
-/** Top of the family card (from the printed Gujarati card, in English). */
-export const INVOCATIONS = ['Shree Ambhai Namah', 'Shree Ganeshay Namah', 'Shree Mahaviray Namah'];
+/** Whose side this copy of the invite is for. The host's own child is named first everywhere
+ *  (trailer, doors, main card, heart, boarding pass). 'bride' = Sakshi's side, 'groom' = Kevin's side. */
+export const SIDE = 'groom' as 'bride' | 'groom';
+
+/** Top of the main invitation: the three blessings in English (same as the Gujarati above the doors). */
+export const INVOCATIONS = ['Shree Vishal Mata Namah', 'Shree Ganeshay Namah', 'Shree Mahaviray Namah'];
 /** Gujarati blessings above the palace doors (left, centre, right). */
-export const BLESSINGS = ['શ્રી અંબે મા', 'શ્રી ગણેશાય નમઃ', 'શ્રી મહાવીરાય નમઃ'];
+export const BLESSINGS = ['શ્રી વિશાલ માતા નમઃ', 'શ્રી ગણેશાય નમઃ', 'શ્રી મહાવીરાય નમઃ'];
 
 /** Movie-trailer title cards shown before the doors, then the “Play the trailer” button. */
-export const TRAILER = ['A Sakshi Production', 'Starring Kevin', 'Sakshi & Kevin', 'Coming soon to your hearts'];
+export const TRAILER = ['A Kevin Production', 'Starring Sakshi', 'Kevin & Sakshi', 'Coming soon to your hearts'];
 
-export const GANESH_VERSE = [
-  ['Shree Gauri Nandan Ganesh,', 'Shree Brahma, Vishnu, Mahesh,'],
-  ['please grace us with Riddhi & Siddhi,', 'please grace us with all your family.'],
-];
-export const GREETING = 'With great joy and happiness, we are delighted to share that';
-export const BIDAAI_QUOTE =
-  'Treating her parents’ home as another’s, draped in the panetar of her father’s love, carrying her mother’s sweet blessings, leaving behind the cherished affection of her brothers and sisters, she steps into the loving embrace of her Mama & Mami…';
+/** The main invitation text (from the hand-written draft). */
+export const INVITE = {
+  quote: ['“Two hearts found their way to each other,', 'and now begins a journey of… Forever.”'],
+  host: 'Smt. Pragna Haresh Gala',
+  /** “cordially invites [the two of you | your family] to grace …” — the bracket is highlighted */
+  invitesBefore: 'cordially invites',
+  invitesAfter: 'to grace the wedding ceremony of her son',
+  twoOfYou: 'the two of you',
+  family: 'your family',
+  twoGuestsNote: 'This invitation is extended to two guests only.',
+  /** names shown in bold maroon wherever they appear (main card, Aavkaar) */
+  highlight: ['Pragna Haresh Gala'],
+  brideParents: 'Daughter of Mr. Ashwin Vasanji Satra & Mrs. Anita Ashwin Satra',
+  groomParents: 'Son of Late Haresh Champshi Gala & Smt. Pragna Haresh Gala',
+};
+
+/** The couple in this side's order, with each one's parents line for the main card. */
+export const NAMES =
+  SIDE === 'bride'
+    ? { first: COUPLE.bride, second: COUPLE.groom, firstParents: INVITE.brideParents, secondParents: INVITE.groomParents }
+    : { first: COUPLE.groom, second: COUPLE.bride, firstParents: INVITE.groomParents, secondParents: INVITE.brideParents };
+
+/** Layout choices for this side. The section code is shared by both folders; only these differ. */
+export const LAYOUT = {
+  /** “Tuesday, 16th February 2027” on the main card, under the couple */
+  dateOnCard: true,
+  /** order of the sections after the main card (the Honeymoon Fund and Thank You always close the page) */
+  order: ['saveTheDate', 'wedding', 'venue', 'families', 'moments'] as ('saveTheDate' | 'families' | 'wedding' | 'venue' | 'moments')[],
+  /** the “With love & respect · Aavkaar” heading above the family names */
+  familiesHeading: false,
+  /** the Haldi · Samota · Mehendi home map next to the wedding venue */
+  homeMap: false,
+  /** venue name and address above the map (instead of below it) */
+  venueTextFirst: true,
+  /** smaller gaps between the cards */
+  compact: true,
+};
+
+/** Small headings that differ between the two sides. */
+export const WORDS = {
+  /** small line above “The Venue” heading ('' = none) */
+  venueEyebrow: '',
+  venueTitle: 'The Wedding Venue',
+  /** big word under “Counting every second until” */
+  countdownTo: 'Forever',
+};
+
+/** The wedding day itself (shown in “Save the Date” and used for the countdown). */
+export const WEDDING_DATE = {
+  /** the moment the countdown runs to (India time) */
+  iso: '2027-02-16T15:45:00+05:30',
+  weekday: 'Tuesday',
+  day: 16,
+  suffix: 'th',
+  month: 'February',
+  year: 2027,
+  time: '3:45 pm onwards',
+};
 
 /** Wedding-day programme (times only — the date stays hidden). */
 export const WEDDING_DAY = [
-  { icon: '🎺', name: 'Jaan nu Swagat', meaning: 'Welcoming the groom’s procession', time: '3:45 pm' },
-  { icon: '💞', name: 'Hastmelap', meaning: 'The sacred joining of hands', time: '4:30 pm' },
-  { icon: '🍽️', name: 'Preeti Bhojan', meaning: 'Dinner with love', time: '5:30 pm' },
-  { icon: '✨', name: 'Aashish Sandhya', meaning: 'An evening of blessings', time: '7 – 10 pm' },
+  { icon: '🎺', name: 'Jaan nu Swagat', meaning: '', time: '3:45 pm' },
+  { icon: '💞', name: 'Hastmelap', meaning: '', time: '4:30 pm' },
+  { icon: '🍽️', name: 'Dinner', meaning: '', time: '5:30 pm' },
+  { icon: '✨', name: 'Reception', meaning: '', time: '7 – 10 pm' },
 ];
 
-/** Hosts & family who welcome the guests. */
+/** The families who welcome the guests, in three groups. */
 export const WELCOME = {
-  hostsTitle: 'Seeking the honour of welcoming you',
-  hosts: ['Matushree Smt. Vimlaben Vasanji Satra (Gundala)', 'Rekhaben Vasanji Satra', 'Matushree Smt. Shantaben Damji Gala (Vadala)'],
-  hostsClosing: 'and Jai Jinendra from the entire Satra & Gala families.',
-  eagerTitle: 'Eagerly waiting to welcome you',
-  eager: [
-    'Mrs. Hina Kirti Satra (Gundala)',
-    'Mrs. Pushpa Rasik Gangar (Lakhapar)',
-    'Smt. Preeti Kirit Bauva (Tumbadi)',
-    'Smt. Mohini Mihir Satra (Gundala)',
-    'Shri Naman Ashwin Satra (Gundala)',
-    'Smt. Pooja Paresh Gala (Vadala)',
-    'Shri Nayana Rohit Chheda (Navavas)',
-    'Mrs. Rita Naresh Sangoi (Toda)',
-    'Mrs. Bharti Deepak Visaria (Mokha)',
-    'Mrs. Hiral Harsh Chheda (Navavas)',
+  /** elders */
+  complimentsTitle: 'With Best Compliments',
+  /** left column */
+  compliments: [
+    'Matrushee Smt. Zaverben Champshi Gala',
+    'Mrs. Purnima Jayesh Gala',
+    'Mrs Geeta Mahesh Gala',
+    'Smt. Chandan Deepak Savla',
   ],
-  kidsLine: 'Don’t you dare forget to come to our sister’s wedding!',
-  kids: ['Naman', 'Vishal', 'Mihir', 'Hinal – Amit', 'Udit', 'Khushbu', 'Jinkal', 'Kajal – Jay', 'Archita – Devendra', 'Hinal', 'Het', 'Raj', 'Jinay', 'Setvi'],
+  /** right column */
+  complimentsRight: [
+    'Matrushee Indira Mavji Baua',
+    'Mr. Mayur Mavji Baua',
+    'Mrs. Alpa Nilesh Nagda',
+  ],
+  complimentsClosing: '',
+  /** brothers & sisters */
+  loveTitle: 'With Love',
+  loveLine: 'Don’t you dare forget to come to our brother’s wedding!',
+  love: ['Aditi', 'Jugal', 'Hetika', 'Darshil', 'Jigna – Kokil', 'Bhavini – Nihar', 'Bhaumik – Shivani', 'Hetvi'],
+  /** the little ones — ✏️ add the kids’ names here (the group stays hidden while the list is empty) */
+  kidsTitle: 'With Lots of Mischief',
+  kidsLine: 'Mama & Masi’s wedding — we’re ready to dance!',
+  kids: [] as string[],
   presence: 'Your presence is the greatest gift',
 };
 
@@ -170,13 +218,17 @@ export const HOME_VENUE = {
 /** Photos for the “Our Moments” gallery (public/photos). ✏️ captions are editable. */
 export const PHOTOS: { src: string; caption: string; pos: string }[] = [
   { src: '/photos/1.webp', caption: 'Mountains & us', pos: '50% 55%' },
-  { src: '/photos/2.webp', caption: 'Hold me close', pos: '50% 50%' },
-  { src: '/photos/3.webp', caption: 'Our date night', pos: '50% 38%' },
-  { src: '/photos/4.webp', caption: 'Sail away with me', pos: '50% 42%' },
+  { src: '/photos/5.webp', caption: 'Forever starts here', pos: '50% 30%' },
+  { src: '/photos/6.webp', caption: 'On top of the world', pos: '50% 62%' },
+  { src: '/photos/7.webp', caption: 'Pizza, pasta & you', pos: '50% 32%' },
+  { src: '/photos/8.webp', caption: 'My missing piece', pos: '50% 50%' },
+  { src: '/photos/9.webp', caption: 'Lost in your eyes', pos: '50% 32%' },
 ];
 
 /** Background song: drop an mp3 at public/music.mp3 — it plays (fading in) as the doors open.
  *  If the file isn't there, the music button simply doesn't appear. */
+/** The starting tune under the trailer's title cards (fades out when the doors begin). */
+export const INTRO_TUNE = '/intro.mp3';
 export const MUSIC = '/music.mp3';
 export const MUSIC_TITLE = 'Ishq Hai';
 
