@@ -5,7 +5,7 @@ import { ART, HOME_VENUE, INVITE, INVOCATIONS, LAYOUT, WORDS, NAMES, THANK_YOU, 
 import { Flourish, WaxSeal } from './ornaments';
 import { CoverPainting, SoftPainting } from './opening';
 import { Reveal, whenNearAndStill } from './smooth';
-import { FAMILY_INVITE, GUEST } from './guest';
+import { GUEST, INVITED } from './guest';
 import { LanternButton, WishLanterns, useLanterns } from './Lanterns';
 
 /* ───────── shared bits ───────── */
@@ -132,7 +132,7 @@ export function Families() {
         <p className="mx-auto max-w-lg font-serif text-[1.05rem] leading-relaxed font-medium text-[#3f2a2e] sm:text-[1.12rem]">
           <b className="text-[1.08em] font-bold text-[#9c1f45]">{INVITE.host}</b> {INVITE.invitesBefore}{' '}
           <mark className="relative rounded-md bg-[linear-gradient(transparent_55%,rgba(233,195,90,0.55)_55%)] px-1 font-bold whitespace-nowrap text-[#9c1f45]">
-            {FAMILY_INVITE ? INVITE.family : INVITE.twoOfYou}
+            {INVITE.invited[INVITED]}
           </mark>{' '}
           {INVITE.invitesAfter}
         </p>

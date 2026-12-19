@@ -25,11 +25,11 @@ export const TRAILER = ['A Kevin Production', 'Starring Sakshi', 'Kevin & Sakshi
 export const INVITE = {
   quote: ['“Two hearts found their way to each other,', 'and now begins a journey of… Forever.”'],
   host: 'Smt. Pragna Haresh Gala',
-  /** “cordially invites [the two of you | your family] to grace …” — the bracket is highlighted */
+  /** “cordially invites [you | the two of you | you and your family] to grace …” — the bracket is highlighted */
   invitesBefore: 'cordially invites',
   invitesAfter: 'to grace the wedding ceremony of her son',
-  twoOfYou: 'the two of you',
-  family: 'your family',
+  /** by link: /one, the plain link, /family (see guest.ts) */
+  invited: { one: 'you', two: 'the two of you', family: 'you and your family' },
   /** names shown in bold maroon wherever they appear (main card, Aavkaar) */
   highlight: ['Pragna Haresh Gala'],
   brideParents: 'Daughter of Mr. Ashwin Vasanji Satra & Mrs. Anita Ashwin Satra',

@@ -1,0 +1,4 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [{ "source": "/:invited([Oo]ne|[Ff]amily)", "destination": "/index.html" }]
+}
