@@ -2,12 +2,12 @@
 // on the lower (browsers only let sound play after a tap: App starts the starting tune on it), then the title cards fade in and out, then a round
 // gold play button. Pressing it (or “Skip intro”) starts the song and goes on to the doors.
 import { AnimatePresence, motion } from 'framer-motion';
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useText, type Lang } from './language';
 import { Loop } from './smooth';
 
 const ON = 1900; // how long each title stays up (ms), fades included
-const ON_GU = 2600; // the Gujarati titles are longer to read
+const ON_GU = [2600, 2600, 3600, 3600]; // the same for each Gujarati title: longer to read, the last two most of all
 const GAP = 450; // black between titles
 
 /** One half of the first screen: the whole half can be pressed. */
@@ -32,6 +32,35 @@ function StartButton({ label, lang, onClick }: { label: string; lang: Lang; onCl
   );
 }
 
+/** Words set around the play button one whole letter at a time, evenly spaced (see playRim in config.gu.ts). */
+function RimLetters({ letters }: { letters: string[] }) {
+  const ref = useRef<SVGGElement>(null);
+  useLayoutEffect(() => {
+    const place = () => {
+      const els = [...(ref.current?.children ?? [])] as SVGTextElement[];
+      const widths = els.map((e) => (e.textContent!.trim() ? e.getComputedTextLength() : 5));
+      const round = 2 * Math.PI * 82;
+      const gap = (round - widths.reduce((a, b) => a + b, 0)) / els.length;
+      let at = 0;
+      els.forEach((e, i) => {
+        e.setAttribute('transform', `rotate(${(((at + widths[i] / 2) / round) * 360).toFixed(2)} 100 100)`);
+        at += widths[i] + gap;
+      });
+    };
+    place();
+    void document.fonts.ready.then(place);
+  }, [letters]);
+  return (
+    <g ref={ref} className="font-mono2 font-bold" fontSize="15.5" fill="#ecc372" textAnchor="middle">
+      {letters.map((l, i) => (
+        <text key={i} x="100" y="18">
+          {l}
+        </text>
+      ))}
+    </g>
+  );
+}
+
 export function Trailer({ onBegin, onPlay }: { onBegin: (lang: Lang) => void; onPlay: () => void }) {
   const { TRAILER, UI } = useText();
   const [started, setStarted] = useState(false);
@@ -42,9 +71,9 @@ export function Trailer({ onBegin, onPlay }: { onBegin: (lang: Lang) => void; on
   useEffect(() => {
     if (!started) return;
     let t = 300;
-    const on = UI.lang === 'gu' ? ON_GU : ON;
     const timers: number[] = [];
     TRAILER.forEach((_, i) => {
+      const on = UI.lang === 'gu' ? ON_GU[i] : ON;
       timers.push(window.setTimeout(() => setStep(i), t + GAP));
       timers.push(window.setTimeout(() => setStep(-1), t + GAP + on));
       t += GAP + on;
@@ -134,17 +163,22 @@ export function Trailer({ onBegin, onPlay }: { onBegin: (lang: Lang) => void; on
                   {/* the words circle slowly around the button, like the rim of a film reel */}
                   <Loop as="span" className="absolute inset-0 block" frames={[{ transform: 'rotate(0deg)' }, { transform: 'rotate(360deg)' }]} ms={22000} ease="linear" aria-hidden>
                   <svg viewBox="0 0 200 200" className="h-full w-full">
-                    <defs>
-                      <path id="play-rim" d="M100 100 m-82 0 a82 82 0 1 1 164 0 a82 82 0 1 1 -164 0" />
-                    </defs>
-                    <text className="font-mono2 font-bold" fontSize="11.5" fill="#ecc372">
-                      <textPath href="#play-rim" textLength="508" lengthAdjust="spacing">
-                        {UI.playRim}
-                      </textPath>
-                    </text>
+                    {typeof UI.playRim === 'string' ? (
+                      <>
+                        <defs>
+                          <path id="play-rim" d="M100 100 m-82 0 a82 82 0 1 1 164 0 a82 82 0 1 1 -164 0" />
+                        </defs>
+                        <text className="font-mono2 font-bold" fontSize="11.5" fill="#ecc372">
+                          <textPath href="#play-rim" textLength="508" lengthAdjust="spacing">
+                            {UI.playRim}
+                          </textPath>
+                        </text>
+                      </>
+                    ) : (
+                      <RimLetters letters={UI.playRim} />
+                    )}
                   </svg>
                   </Loop>
-                  {UI.lang === 'gu' && <span className="absolute inset-x-0 top-[103%] font-trailer text-[clamp(1.7rem,7vw,2.4rem)] leading-[1.35] text-[#ecc372]">{UI.playTrailer}</span>}
                   {/* light rippling outwards */}
                   {[0, 1.2].map((delay) => (
                     <Loop

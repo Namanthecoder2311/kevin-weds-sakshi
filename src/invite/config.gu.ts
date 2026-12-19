@@ -58,8 +58,8 @@ export const UI = {
   blessingMark: '',
   quotes: ['', ''],
   playTrailer: 'ટ્રેલર જુઓ!',
-  /** Gujarati letters break apart on a curve, so the words stand under the button and only stars circle it */
-  playRim: '✦ · ✦ · ✦ · ✦ · ✦ · ✦ · ✦ · ✦ · ',
+  /** one round of the circle, letter by letter (each with its vowel signs): browsers break Gujarati apart on a curve */
+  playRim: Array<string[]>(4).fill(['ટ્રે', 'લ', 'ર', ' ', 'જુ', 'ઓ', '!', ' ', '✦', ' ']).flat() as string | string[],
   openInvitation: 'આમંત્રણ ખોલવા માટે સીલ પર ટૅપ કરો!',
   tapSeal: '',
   and: 'અને',

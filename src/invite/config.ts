@@ -85,7 +85,7 @@ export const UI = {
   quotes: ['“', '”'],
   playTrailer: 'Play the trailer',
   /** circles around the play button */
-  playRim: 'PLAY THE TRAILER ✦ PLAY THE TRAILER ✦',
+  playRim: 'PLAY THE TRAILER ✦ PLAY THE TRAILER ✦' as string | string[],
   openInvitation: 'Open the invitation',
   tapSeal: 'Tap the seal',
   and: '&',
