@@ -99,7 +99,7 @@ export function CoverPainting({ className }: { className?: string }) {
 
 /** Over the painting once the doors open: the couple's SK logo in a small medallion, and “Sakshi & Kevin” beneath it. */
 export function InvitedFrame() {
-  const { NAMES } = useText();
+  const { NAMES, UI } = useText();
   return (
     <div className="relative mx-auto flex w-[min(90vw,460px)] flex-col items-center text-center">
       {/* soft light behind the names only, so they read over the sky */}
@@ -108,7 +108,7 @@ export function InvitedFrame() {
       <p className="relative mt-[clamp(6px,1.4svh,14px)] flex items-center justify-center gap-[clamp(10px,3vw,18px)] font-script text-[clamp(2.4rem,10.5vw,3.4rem)] leading-[1.1] text-[#9c1f45] [text-shadow:0_1px_0_rgba(255,255,255,0.9),0_2px_12px_rgba(255,255,255,0.9)]">
         <span>{NAMES.first}</span>
         <span className="translate-y-[0.06em] bg-[linear-gradient(160deg,#d9ad55,#9a6c22_55%,#c99a3c)] bg-clip-text font-display text-[0.7em] font-bold text-transparent italic [-webkit-text-stroke:0] [text-shadow:none]">
-          &amp;
+          {UI.and}
         </span>
         <span>{NAMES.second}</span>
       </p>

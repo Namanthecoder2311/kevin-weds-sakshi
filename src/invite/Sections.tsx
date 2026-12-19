@@ -2,7 +2,7 @@
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { useEffect, useRef, useState } from 'react';
 import { ART, LAYOUT } from './config';
-import { useText, type Text } from './language';
+import { digits, useText, type Text } from './language';
 import { Flourish, WaxSeal } from './ornaments';
 import { CoverPainting, SoftPainting } from './opening';
 import { Reveal, whenNearAndStill } from './smooth';
@@ -95,7 +95,7 @@ function Parents({ children }: { children: string }) {
 }
 
 export function Families() {
-  const { INVITE, INVOCATIONS, NAMES, WEDDING_DATE } = useText();
+  const { INVITE, INVOCATIONS, NAMES, UI, WEDDING_DATE } = useText();
   return (
     <section>
       <PaperCard>
@@ -116,12 +116,12 @@ export function Families() {
         <div className="flex flex-col items-center gap-1">
           {INVOCATIONS.map((t) => (
             <p key={t} className="font-display text-[0.98rem] leading-tight font-bold whitespace-nowrap text-[#8e2440] sm:text-[1.06rem]">
-              ॥ {t} ॥
+              {UI.blessingMark} {t} {UI.blessingMark}
             </p>
           ))}
         </div>
 
-        <p className="mx-auto mt-7 max-w-md font-display text-[1.3rem] leading-snug font-semibold text-[#9c1f45] italic sm:text-[1.6rem]">
+        <p className="gu-upright mx-auto mt-7 max-w-md font-display text-[1.3rem] leading-snug font-semibold text-[#9c1f45] italic sm:text-[1.6rem]">
           {INVITE.quote.map((l) => (
             <span key={l} className="block [text-wrap:balance]">
               {l}
@@ -132,7 +132,7 @@ export function Families() {
         <SmallFlourish />
 
         <p className="mx-auto max-w-lg font-serif text-[1.05rem] leading-relaxed font-medium text-[#3f2a2e] sm:text-[1.12rem]">
-          <b className="text-[1.08em] font-bold text-[#9c1f45]">{INVITE.host}</b> {INVITE.invitesBefore}{' '}
+          <b className={`text-[1.08em] font-bold text-[#9c1f45]${INVITE.invitesBefore ? '' : ' block'}`}>{INVITE.host}</b> {INVITE.invitesBefore}{' '}
           <mark className="relative rounded-md bg-[linear-gradient(transparent_55%,rgba(233,195,90,0.55)_55%)] px-1 font-bold whitespace-nowrap text-[#9c1f45]">
             {INVITE.invited[INVITED]}
           </mark>{' '}
@@ -140,20 +140,21 @@ export function Families() {
         </p>
 
         <div className="mt-6">
-          <p className="font-script text-[clamp(3rem,13vw,3.8rem)] leading-none text-[#9c1f45]">{NAMES.first}</p>
+          <p className="font-script text-[clamp(3rem,13vw,3.8rem)] leading-none text-[#9c1f45]">{INVITE.namePrefix}{NAMES.first}</p>
           <Parents>{NAMES.firstParents}</Parents>
         </div>
-        <p className="my-4 font-display text-[1.3rem] font-semibold tracking-wide text-[#a0701f] italic">with</p>
+        <p className="my-4 font-display text-[1.3rem] font-semibold tracking-wide text-[#a0701f] italic">{UI.withCard}</p>
         <div>
-          <p className="font-script text-[clamp(3rem,13vw,3.8rem)] leading-none text-[#9c1f45]">{NAMES.second}</p>
+          <p className="font-script text-[clamp(3rem,13vw,3.8rem)] leading-none text-[#9c1f45]">{INVITE.namePrefix}{NAMES.second}</p>
           <Parents>{NAMES.secondParents}</Parents>
         </div>
+        {INVITE.closing && <p className="mx-auto mt-5 max-w-lg font-serif text-[1.05rem] leading-relaxed font-medium text-[#3f2a2e] [text-wrap:balance] sm:text-[1.12rem]">{INVITE.closing}</p>}
         {LAYOUT.dateOnCard && (
           <div className="mx-auto mt-7 flex w-fit items-center gap-2 text-[#a0701f] sm:gap-3">
             <span className="h-px w-5 bg-gradient-to-r from-transparent to-[#c9a24a] sm:w-14" aria-hidden />
             <p className="font-display text-[clamp(1rem,4.6vw,1.15rem)] font-bold whitespace-nowrap text-[#7d1734] sm:text-[1.35rem] sm:tracking-wide">
-              {WEDDING_DATE.weekday}, {WEDDING_DATE.day}
-              <sup className="text-[0.6em]">{WEDDING_DATE.suffix}</sup> {WEDDING_DATE.month} {WEDDING_DATE.year}
+              {WEDDING_DATE.weekday}, {digits(WEDDING_DATE.day, UI)}
+              <sup className="text-[0.6em]">{WEDDING_DATE.suffix}</sup> {WEDDING_DATE.month}{UI.monthComma} {digits(WEDDING_DATE.year, UI)}
             </p>
             <span className="h-px w-5 bg-gradient-to-l from-transparent to-[#c9a24a] sm:w-14" aria-hidden />
           </div>
@@ -165,10 +166,10 @@ export function Families() {
 
 /* ───────── wedding-day programme: Jaan Swagat and the four timings ───────── */
 export function WeddingDay() {
-  const { WEDDING_DAY } = useText();
+  const { UI, WEDDING_DAY } = useText();
   return (
     <section>
-      <Heading eyebrow="" title="The Wedding Day" rose />
+      <Heading eyebrow="" title={UI.weddingDay} rose />
       <PaperCard className="mt-8">
         <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 sm:gap-3">
           {WEDDING_DAY.map((e, i) => (
@@ -214,7 +215,7 @@ function NameChips({ names, tone }: { names: string[]; tone: 'rose' | 'gold' }) 
 }
 
 export function Welcome() {
-  const { WELCOME } = useText();
+  const { UI, WELCOME } = useText();
   return (
     <section>
       {LAYOUT.familiesHeading && <Heading eyebrow="With love & respect" title="Aavkaar" sub="The families who await you" />}
@@ -252,7 +253,7 @@ export function Welcome() {
         <SmallFlourish />
 
         <TitleBar>{WELCOME.loveTitle}</TitleBar>
-        <p className="mt-3 font-display text-[1.3rem] leading-snug font-bold text-[#9c1f45] italic sm:text-[1.5rem]">“{WELCOME.loveLine}” 😄</p>
+        <p className="gu-upright mt-3 font-display text-[1.3rem] leading-snug font-bold text-[#9c1f45] italic sm:text-[1.5rem]">{UI.quotes[0]}{WELCOME.loveLine}{UI.quotes[1]} 😄</p>
         <NameChips names={WELCOME.love} tone="rose" />
 
         {WELCOME.kids.length > 0 && (
@@ -266,7 +267,7 @@ export function Welcome() {
 
         <SmallFlourish />
 
-        <p className="title-rose font-script text-[clamp(2.4rem,10vw,3.2rem)] leading-tight text-[#9c1f45]">“{WELCOME.presence}”</p>
+        <p className="title-rose font-script text-[clamp(2.4rem,10vw,3.2rem)] leading-tight text-[#9c1f45]">{UI.quotes[0]}{WELCOME.presence}{UI.quotes[1]}</p>
       </PaperCard>
     </section>
   );
@@ -293,7 +294,7 @@ function PlaceText({ p, className = '' }: { p: ReturnType<typeof places>[number]
 
 export function Venue() {
   const text = useText();
-  const { WORDS } = text;
+  const { UI, WORDS } = text;
   const PLACES = places(text);
   const [which, setWhich] = useState(0);
   const p = PLACES[which];
@@ -329,7 +330,7 @@ export function Venue() {
           rel="noreferrer"
           className="inline-flex items-center gap-2 rounded-full bg-[linear-gradient(110deg,#b8893a,#f3d98e_45%,#c99c45)] px-7 py-3 font-sans text-[0.95rem] font-semibold tracking-wide text-[#4a1a24] shadow-[0_10px_24px_-10px_rgba(140,90,20,0.8)] transition-transform active:scale-95"
         >
-          <span aria-hidden>🧭</span> Get directions
+          <span aria-hidden>🧭</span> {UI.directions}
         </a>
       </div>
     </section>
@@ -372,7 +373,7 @@ export function ThankYou() {
           <p className="mt-2 font-serif font-medium text-[0.98rem] leading-relaxed text-[#33242a]">{THANK_YOU}</p>
           <div className="mt-3 flex items-center justify-center gap-3">
             <p className="font-script text-[1.7rem] leading-tight whitespace-nowrap text-[#9c1f45]">
-              {NAMES.first} &amp; {NAMES.second}
+              {NAMES.both}
             </p>
             <WaxSeal className="w-16 shrink-0 drop-shadow-[0_6px_8px_rgba(90,10,30,0.35)]" />
           </div>

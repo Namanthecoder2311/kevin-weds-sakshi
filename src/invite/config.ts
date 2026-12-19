@@ -28,6 +28,10 @@ export const INVITE = {
   /** “cordially invites [you | the two of you | you and your family] to grace …” — the bracket is highlighted */
   invitesBefore: 'cordially invites',
   invitesAfter: 'to grace the wedding ceremony of her son',
+  /** put before each name on the main card */
+  namePrefix: '',
+  /** a line after the couple ('' = none) */
+  closing: '',
   /** by link: /one, /two (or the plain link), /family (see guest.ts) */
   invited: { one: 'you', two: 'the two of you', family: 'you and your family' },
   /** names shown in bold maroon wherever they appear (main card, Aavkaar) */
@@ -39,8 +43,8 @@ export const INVITE = {
 /** The couple in this side's order, with each one's parents line for the main card. */
 export const NAMES =
   SIDE === 'bride'
-    ? { first: COUPLE.bride, second: COUPLE.groom, firstParents: INVITE.brideParents, secondParents: INVITE.groomParents }
-    : { first: COUPLE.groom, second: COUPLE.bride, firstParents: INVITE.groomParents, secondParents: INVITE.brideParents };
+    ? { first: COUPLE.bride, second: COUPLE.groom, both: `${COUPLE.bride} & ${COUPLE.groom}`, firstParents: INVITE.brideParents, secondParents: INVITE.groomParents }
+    : { first: COUPLE.groom, second: COUPLE.bride, both: `${COUPLE.groom} & ${COUPLE.bride}`, firstParents: INVITE.groomParents, secondParents: INVITE.brideParents };
 
 /** Layout choices for this side. The section code is shared by both folders; only these differ. */
 export const LAYOUT = {
@@ -65,6 +69,42 @@ export const WORDS = {
   venueTitle: 'The Wedding Venue',
   /** big word under “Counting every second until” */
   countdownTo: 'Forever',
+};
+
+/** Buttons, labels and headings. */
+export const UI = {
+  lang: 'en' as 'en' | 'gu',
+  digits: '0123456789',
+  /** marks around each blessing, and around the two quoted lines in the family card */
+  blessingMark: '॥',
+  quotes: ['“', '”'],
+  playTrailer: 'Play the trailer',
+  /** circles around the play button */
+  playRim: 'PLAY THE TRAILER ✦ PLAY THE TRAILER ✦',
+  openInvitation: 'Open the invitation',
+  tapSeal: 'Tap the seal',
+  and: '&',
+  weddingOf: 'The wedding of',
+  /** between the names: under the arch, on the main card, in the heart */
+  withFrame: 'with',
+  withCard: 'with',
+  withHeart: 'WITH',
+  scrollDown: 'Scroll down',
+  scrollMore: 'Scroll down for more',
+  saveEyebrow: 'Mark your calendar',
+  saveTitle: 'Save the Date',
+  /** under the heart: before any tap, after a few, after many */
+  heartTaps: ['Tap the heart ♥', 'Again! ♥', 'So much love! 💞'],
+  dateTiles: ['Day', 'Date', 'Month', 'Year'],
+  week: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+  /** after the month in “Tuesday, 16th February 2027” */
+  monthComma: '',
+  counting: 'Counting every second until',
+  countUnits: ['Days', 'Hours', 'Minutes', 'Seconds'],
+  googleCalendar: 'Google Calendar',
+  appleCalendar: 'Apple / Outlook',
+  weddingDay: 'The Wedding Day',
+  directions: 'Get directions',
 };
 
 /** The wedding day itself (shown in “Save the Date” and used for the countdown). */

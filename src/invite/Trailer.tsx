@@ -3,14 +3,15 @@
 // gold play button. Pressing it (or “Skip intro”) starts the song and goes on to the doors.
 import { AnimatePresence, motion } from 'framer-motion';
 import { useEffect, useState } from 'react';
-import { useText, type Lang } from './language';
+import { GUJARATI_READY, useText, type Lang } from './language';
 import { Loop } from './smooth';
 
 const ON = 1900; // how long each title stays up (ms), fades included
+const ON_GU = 2600; // the Gujarati titles are longer to read
 const GAP = 450; // black between titles
 
 /** One half of the first screen: the whole half can be pressed. */
-function StartButton({ label, gujarati, onClick }: { label: string; gujarati?: string; onClick: () => void }) {
+function StartButton({ label, lang, gujarati, onClick }: { label: string; lang?: Lang; gujarati?: string; onClick: () => void }) {
   return (
     <button onClick={onClick} className="flex min-h-0 flex-1 flex-col items-center justify-center gap-[clamp(0.6rem,2.2svh,1.25rem)] px-5 transition-colors hover:bg-white/[0.03] active:bg-white/[0.06]">
       <span className="relative grid aspect-square w-[clamp(52px,min(21vw,13svh),104px)] place-items-center rounded-full border border-[#ecc372]/70 text-[clamp(1.3rem,min(6vw,4svh),2.1rem)] text-[#ecc372]" aria-hidden>
@@ -26,7 +27,7 @@ function StartButton({ label, gujarati, onClick }: { label: string; gujarati?: s
         />
         ▶
       </span>
-      <span className="text-center font-trailer text-[clamp(1.4rem,6.4vw,2.7rem)] leading-[1.1] tracking-[0.08em] uppercase [text-wrap:balance]">{label}</span>
+      <span lang={lang} className="text-center font-trailer text-[clamp(1.4rem,6.4vw,2.7rem)] leading-[1.1] tracking-[0.08em] uppercase [text-wrap:balance]">{label}</span>
       {gujarati && (
         <span lang="gu" className="text-center font-guj text-[clamp(1.02rem,4.6vw,1.6rem)] leading-snug font-semibold text-[#ecc372]">
           {gujarati}
@@ -37,7 +38,7 @@ function StartButton({ label, gujarati, onClick }: { label: string; gujarati?: s
 }
 
 export function Trailer({ onBegin, onPlay }: { onBegin: (lang: Lang) => void; onPlay: () => void }) {
-  const { TRAILER } = useText();
+  const { TRAILER, UI } = useText();
   const [started, setStarted] = useState(false);
   // index of the title on screen; -1 = black gap; TRAILER.length = the play button
   const [step, setStep] = useState(-1);
@@ -46,15 +47,16 @@ export function Trailer({ onBegin, onPlay }: { onBegin: (lang: Lang) => void; on
   useEffect(() => {
     if (!started) return;
     let t = 300;
+    const on = UI.lang === 'gu' ? ON_GU : ON;
     const timers: number[] = [];
     TRAILER.forEach((_, i) => {
       timers.push(window.setTimeout(() => setStep(i), t + GAP));
-      timers.push(window.setTimeout(() => setStep(-1), t + GAP + ON));
-      t += GAP + ON;
+      timers.push(window.setTimeout(() => setStep(-1), t + GAP + on));
+      t += GAP + on;
     });
     timers.push(window.setTimeout(() => setStep(TRAILER.length), t + GAP));
     return () => timers.forEach(clearTimeout);
-  }, [started, TRAILER]);
+  }, [started, TRAILER, UI]);
 
   const begin = (lang: Lang) => {
     if (started) return;
@@ -101,7 +103,11 @@ export function Trailer({ onBegin, onPlay }: { onBegin: (lang: Lang) => void; on
                     </Loop>
                     <span className="h-px flex-1 bg-gradient-to-l from-transparent to-[#ecc372]/60" />
                   </div>
-                  <StartButton onClick={() => begin('gu')} label="Gujrati maate aiya press karo" gujarati="ગુજરાતી માટે અહીંયા પ્રેસ કરો" />
+                  {GUJARATI_READY ? (
+                    <StartButton onClick={() => begin('gu')} lang="gu" label="ગુજરાતી માટે અહીંયા પ્રેસ કરો" />
+                  ) : (
+                    <StartButton onClick={() => begin('gu')} label="Gujrati maate aiya press karo" gujarati="ગુજરાતી માટે અહીંયા પ્રેસ કરો" />
+                  )}
                 </motion.div>
               )}
             </AnimatePresence>
@@ -126,7 +132,7 @@ export function Trailer({ onBegin, onPlay }: { onBegin: (lang: Lang) => void; on
                 <motion.button
                   key="play"
                   onClick={play}
-                  aria-label="Play the trailer"
+                  aria-label={UI.playTrailer}
                   className="group absolute top-1/2 left-1/2 grid aspect-square w-[clamp(220px,60vw,290px)] place-items-center rounded-full"
                   style={{ x: '-50%', y: '-50%' }}
                   initial={{ opacity: 0, scale: 0.8 }}
@@ -142,11 +148,12 @@ export function Trailer({ onBegin, onPlay }: { onBegin: (lang: Lang) => void; on
                     </defs>
                     <text className="font-mono2 font-bold" fontSize="11.5" fill="#ecc372">
                       <textPath href="#play-rim" textLength="508" lengthAdjust="spacing">
-                        PLAY THE TRAILER ✦ PLAY THE TRAILER ✦
+                        {UI.playRim}
                       </textPath>
                     </text>
                   </svg>
                   </Loop>
+                  {UI.lang === 'gu' && <span className="absolute inset-x-0 top-[103%] font-trailer text-[clamp(1.7rem,7vw,2.4rem)] leading-[1.35] text-[#ecc372]">{UI.playTrailer}</span>}
                   {/* light rippling outwards */}
                   {[0, 1.2].map((delay) => (
                     <Loop

@@ -6,7 +6,7 @@ import { Gallery } from './invite/Gallery';
 import { HoneymoonFund, SaveTheDate } from './invite/Celebrate';
 import { Trailer } from './invite/Trailer';
 import { INTRO_TUNE, LAYOUT, MUSIC, MUSIC_TITLE } from './invite/config';
-import { Language, type Lang } from './invite/language';
+import { GUJARATI_READY, Language, type Lang } from './invite/language';
 
 /** The sections between the main card and the Honeymoon Fund, in the order LAYOUT.order gives. */
 const SECTIONS = {
@@ -153,7 +153,7 @@ export default function App() {
 
   return (
     <Language.Provider value={lang}>
-    <main className="paper overflow-x-clip">
+    <main className="paper overflow-x-clip" lang={lang === 'gu' && GUJARATI_READY ? 'gu' : undefined}>
       {!skip && (
         <Trailer
           onBegin={beginIntro}

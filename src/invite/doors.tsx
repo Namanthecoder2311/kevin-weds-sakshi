@@ -151,7 +151,7 @@ function GoldDust() {
 }
 
 export function Doors({ open, onOpen, skip }: { open: boolean; onOpen: () => void; skip: boolean }) {
-  const { NAMES } = useText();
+  const { NAMES, UI } = useText();
   return (
     <div className="absolute inset-0 z-[2]" style={{ perspective: 1400 }}>
       {/* light pouring through the gap */}
@@ -177,7 +177,7 @@ export function Doors({ open, onOpen, skip }: { open: boolean; onOpen: () => voi
             {/* invisible hit area over the seal */}
             <button
               onClick={onOpen}
-              aria-label="Open the invitation"
+              aria-label={UI.openInvitation}
               className="absolute top-1/2 left-1/2 h-[clamp(112px,32vw,168px)] w-[clamp(112px,32vw,168px)] -translate-x-1/2 -translate-y-1/2 rounded-full"
             >
               <motion.span
@@ -191,10 +191,10 @@ export function Doors({ open, onOpen, skip }: { open: boolean; onOpen: () => voi
                 onClick={onOpen}
                 className="rounded-full bg-[#fffaf2]/95 px-7 py-2.5 font-script text-[clamp(1.5rem,6vw,2rem)] leading-none text-[#4a1a24] shadow-[0_10px_26px_rgba(0,0,0,0.45)]"
               >
-                Open the invitation
+                {UI.openInvitation}
               </button>
               <p className="mt-3 font-display text-[0.7rem] tracking-[0.4em] text-[#f3d98e]/85 uppercase">
-                {NAMES.first} &amp; {NAMES.second}
+                {NAMES.first} {UI.and} {NAMES.second}
               </p>
             </div>
           </motion.div>

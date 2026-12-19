@@ -130,7 +130,7 @@ export function LanternButton({ onLaunch, launched }: { onLaunch: () => void; la
             exit={{ opacity: 0 }}
             transition={{ delay: 7.6, duration: 0.8 }}
           >
-            ✨ Your blessings are on their way to {NAMES.first} &amp; {NAMES.second}
+            ✨ Your blessings are on their way to {NAMES.both}
           </motion.p>
         )}
       </AnimatePresence>

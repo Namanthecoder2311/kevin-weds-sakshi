@@ -3,8 +3,9 @@
 // would-be gifters: “Pay via UPI” → “આપની ઉપસ્થિતિ એજ સર્વશ્રેષ્ઠ ઉપહાર · Your blessings are enough!”
 import { AnimatePresence, motion, useInView } from 'framer-motion';
 import confetti from 'canvas-confetti';
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { useText, type Text } from './language';
+import { useEffect, useRef, useState } from 'react';
+import { NAMES as ENGLISH_NAMES, VENUE as ENGLISH_VENUE, WEDDING_DATE as ENGLISH_DATE } from './config';
+import { digits, useText } from './language';
 import { Heading, PaperCard } from './Sections';
 import { Loop, Reveal } from './smooth';
 
@@ -24,16 +25,17 @@ function useCountdown(iso: string, on: boolean) {
   return {
     done: left === 0,
     parts: [
-      { label: 'Days', value: Math.floor(left / 86_400_000) },
-      { label: 'Hours', value: Math.floor(left / 3_600_000) % 24 },
-      { label: 'Minutes', value: Math.floor(left / 60_000) % 60 },
-      { label: 'Seconds', value: Math.floor(left / 1000) % 60 },
+      { value: Math.floor(left / 86_400_000) },
+      { value: Math.floor(left / 3_600_000) % 24 },
+      { value: Math.floor(left / 60_000) % 60 },
+      { value: Math.floor(left / 1000) % 60 },
     ],
   };
 }
 
 function Tick({ value }: { value: number }) {
-  const v = String(value).padStart(2, '0');
+  const { UI } = useText();
+  const v = digits(String(value).padStart(2, '0'), UI);
   const [shown, setShown] = useState({ v, was: '' });
   if (shown.v !== v) setShown({ v, was: shown.v });
   return (
@@ -52,7 +54,9 @@ function Tick({ value }: { value: number }) {
 
 /* ───────── add to calendar ───────── */
 const utc = (d: Date) => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
-function calendarLinks({ NAMES, VENUE, WEDDING_DATE }: Text) {
+/** The entry itself is always in English, so the guest's calendar and its map find the venue. */
+function calendarLinks() {
+  const [NAMES, VENUE, WEDDING_DATE] = [ENGLISH_NAMES, ENGLISH_VENUE, ENGLISH_DATE];
   const start = new Date(WEDDING_DATE.iso);
   const end = new Date(start.getTime() + 5.5 * 3_600_000);
   const title = `${NAMES.first} weds ${NAMES.second}`;
@@ -90,7 +94,6 @@ function downloadIcs(ics: string) {
 }
 
 /* ───────── save the date ───────── */
-const WEEK = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
 function burstHearts(el: HTMLElement) {
   const r = el.getBoundingClientRect();
@@ -114,7 +117,7 @@ const BEAT = [1, 1.05, 1, 1.035, 1, 1].map((s, i) => ({ transform: `scale(${s})`
 const HEART_MASK = `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 -8 216 190"><path d="${HEART}"/></svg>`)}")`;
 
 function NamesHeart() {
-  const { NAMES } = useText();
+  const { NAMES, UI } = useText();
   const [taps, setTaps] = useState(0);
   const ref = useRef<HTMLDivElement>(null);
   const seen = useInView(ref, { once: true, margin: '-60px' });
@@ -230,8 +233,8 @@ function NamesHeart() {
           <motion.g initial={{ opacity: 0, scale: 0.6 }} animate={seen ? { opacity: 1, scale: 1 } : undefined} transition={{ delay: 1.9, duration: 0.6 }} style={{ transformOrigin: '100px 85px' }}>
             <line x1="62" y1="84.5" x2="82" y2="84.5" stroke="#f3d98e" strokeWidth="0.8" />
             <line x1="118" y1="84.5" x2="138" y2="84.5" stroke="#f3d98e" strokeWidth="0.8" />
-            <text x="100" y="88" fontSize="9" textAnchor="middle" fill="#ffe9b0" letterSpacing="2.2" fontStyle="italic" fontWeight="700" style={{ fontFamily: 'var(--font-display)' }}>
-              WITH
+            <text x="100" y="88" fontSize="9" textAnchor="middle" fill="#ffe9b0" letterSpacing={UI.lang === 'gu' ? 0 : 2.2} fontStyle="italic" fontWeight="700" style={{ fontFamily: 'var(--font-display)' }}>
+              {UI.withHeart}
             </text>
           </motion.g>
           <text x="100" y="146" fontSize="8" textAnchor="middle" fill="#ffd1dc" opacity="0.9">
@@ -253,23 +256,24 @@ function NamesHeart() {
 
       <Loop
         as="p"
-        className="relative mt-3 text-center font-sans text-[0.8rem] font-semibold tracking-[0.18em] text-[#9c1f45]/80 uppercase"
+        className="gu-label relative mt-3 text-center font-sans text-[0.8rem] font-semibold tracking-[0.18em] text-[#9c1f45]/80 uppercase"
         frames={[0.45, 1, 0.45].map((opacity) => ({ opacity }))}
         ms={2400}
       >
-        {taps === 0 ? 'Tap the heart ♥' : taps < 4 ? 'Again! ♥' : 'So much love! 💞'}
+        {UI.heartTaps[taps === 0 ? 0 : taps < 4 ? 1 : 2]}
       </Loop>
     </div>
   );
 }
 
 function DateBlocks() {
-  const { WEDDING_DATE } = useText();
+  const { UI, WEDDING_DATE } = useText();
+  const [day, date, month, year] = UI.dateTiles;
   const blocks = [
-    { top: 'Day', value: WEDDING_DATE.weekday, small: true },
-    { top: 'Date', value: `${WEDDING_DATE.day}`, sup: WEDDING_DATE.suffix },
-    { top: 'Month', value: WEDDING_DATE.month, small: true },
-    { top: 'Year', value: `${WEDDING_DATE.year}` },
+    { top: day, value: WEDDING_DATE.weekday, small: true },
+    { top: date, value: digits(WEDDING_DATE.day, UI), sup: WEDDING_DATE.suffix },
+    { top: month, value: WEDDING_DATE.month, small: true },
+    { top: year, value: digits(WEDDING_DATE.year, UI) },
   ];
   return (
     <div className="mx-auto grid w-[min(92vw,560px)] grid-cols-4 gap-2 [perspective:900px] sm:gap-3">
@@ -284,14 +288,14 @@ function DateBlocks() {
           transition={{ type: 'spring', stiffness: 120, damping: 14, delay: 0.15 + i * 0.18 }}
         >
           {/* tear-off calendar header with two binder rings */}
-          <div className="relative bg-[linear-gradient(180deg,#a3264c,#7d1734)] py-1.5 font-display text-[0.62rem] font-bold tracking-[0.25em] text-[#f6dfa6] uppercase sm:text-[0.72rem]">
+          <div className="gu-label relative bg-[linear-gradient(180deg,#a3264c,#7d1734)] py-1.5 font-display text-[0.62rem] font-bold tracking-[0.25em] text-[#f6dfa6] uppercase sm:text-[0.72rem]">
             {b.top}
             <span className="absolute top-[-3px] left-[22%] h-2.5 w-1.5 rounded-full bg-[#e9c977] shadow" />
             <span className="absolute top-[-3px] right-[22%] h-2.5 w-1.5 rounded-full bg-[#e9c977] shadow" />
           </div>
           <div className="grid h-[clamp(64px,17vw,92px)] place-items-center px-1">
             <span
-              className={`font-display leading-none font-bold text-[#4a1a24] ${b.small ? 'text-[clamp(0.82rem,3.6vw,1.2rem)] tracking-wide uppercase' : 'text-[clamp(2rem,9vw,3rem)]'}`}
+              className={`font-display leading-none font-bold text-[#4a1a24] ${b.small ? 'text-[clamp(0.82rem,3.6vw,1.2rem)] tracking-wide uppercase' : 'gu-digits text-[clamp(2rem,9vw,3rem)]'}`}
             >
               {b.value}
               {b.sup && <sup className="ml-0.5 text-[0.4em] text-[#a0701f]">{b.sup}</sup>}
@@ -305,7 +309,7 @@ function DateBlocks() {
 
 /** A printed wall-calendar page: month band, Sunday-first week, ruled boxes, the wedding day as a heart. */
 function CalendarPage() {
-  const { WEDDING_DATE } = useText();
+  const { UI, WEDDING_DATE } = useText();
   const month = new Date(WEDDING_DATE.iso).getMonth();
   const year = WEDDING_DATE.year;
   const lead = new Date(year, month, 1).getDay(); // days of the previous month in the first row
@@ -318,11 +322,11 @@ function CalendarPage() {
     <div className="mx-auto w-[min(90vw,420px)] overflow-hidden rounded-2xl bg-[#fffaf2] text-center shadow-[0_20px_40px_-24px_rgba(90,40,30,0.7)] ring-1 ring-[#d9bd84]">
       <div className="bg-[linear-gradient(180deg,#a3264c,#7d1734)] px-4 py-3.5">
         <p className="font-display text-[1.45rem] leading-none font-bold tracking-[0.06em] text-[#fbe5a6]">
-          {WEDDING_DATE.month} {year}
+          {WEDDING_DATE.month} {digits(year, UI)}
         </p>
       </div>
       <div className="grid grid-cols-7 border-b border-[#e3cfa6] bg-[#f6e8cd] font-sans text-[0.72rem] font-semibold tracking-wide uppercase">
-        {WEEK.map((d, i) => (
+        {UI.week.map((d, i) => (
           <span key={d} className={`py-2 ${i === 0 ? 'text-[#b3203f]' : 'text-[#7a5420]'}`}>
             {d}
           </span>
@@ -351,7 +355,7 @@ function CalendarPage() {
                   <path d={HEART} fill={ROSE} />
                 </motion.svg>
               )}
-              <span className={`relative ${big ? '-translate-y-[2px] text-[1.05rem]' : ''}`}>{c.day}</span>
+              <span className={`relative ${big ? '-translate-y-[2px] text-[1.05rem]' : ''}`}>{digits(c.day, UI)}</span>
             </span>
           );
         })}
@@ -361,21 +365,21 @@ function CalendarPage() {
 }
 
 function Countdown() {
-  const { WEDDING_DATE, WORDS } = useText();
+  const { UI, WEDDING_DATE, WORDS } = useText();
   const ref = useRef<HTMLDivElement>(null);
   const { done, parts } = useCountdown(WEDDING_DATE.iso, useInView(ref));
   return (
     <div ref={ref}>
-      <p className="caps-label text-[clamp(0.62rem,2.75vw,0.75rem)]! tracking-[0.24em]! text-[#9a6c22] sm:tracking-[0.42em]!">{done ? 'The day is here' : 'Counting every second until'}</p>
+      {(done || UI.counting) && <p className="caps-label text-[clamp(0.62rem,2.75vw,0.75rem)]! tracking-[0.24em]! text-[#9a6c22] sm:tracking-[0.42em]!">{done ? 'The day is here' : UI.counting}</p>}
       <p className="mt-1 font-script text-[clamp(2rem,8.5vw,2.8rem)] leading-tight text-[#9c1f45]">{done ? 'Just Married! 💍' : WORDS.countdownTo}</p>
       {!done && (
         <div className="mx-auto mt-5 grid max-w-md grid-cols-4 gap-2 sm:gap-3">
-          {parts.map((p) => (
-            <div key={p.label} className="rounded-xl bg-[linear-gradient(180deg,#5a0d1e,#3a0714)] px-1 py-3 shadow-[0_12px_24px_-14px_rgba(60,8,20,0.9)] ring-1 ring-[#c9a24a]/60">
+          {parts.map((p, i) => (
+            <div key={i} className="rounded-xl bg-[linear-gradient(180deg,#5a0d1e,#3a0714)] px-1 py-3 shadow-[0_12px_24px_-14px_rgba(60,8,20,0.9)] ring-1 ring-[#c9a24a]/60">
               <p className="font-display text-[clamp(1.7rem,8vw,2.5rem)] leading-none font-bold text-[#f6dfa6] tabular-nums">
                 <Tick value={p.value} />
               </p>
-              <p className="mt-1.5 font-sans text-[0.62rem] font-semibold tracking-[0.18em] text-[#e9c977]/85 uppercase sm:text-[0.7rem]">{p.label}</p>
+              <p className="gu-label mt-1.5 font-sans text-[0.62rem] font-semibold tracking-[0.18em] text-[#e9c977]/85 uppercase sm:text-[0.7rem]">{UI.countUnits[i]}</p>
             </div>
           ))}
         </div>
@@ -385,12 +389,11 @@ function Countdown() {
 }
 
 export function SaveTheDate() {
-  const text = useText();
-  const { WEDDING_DATE } = text;
-  const { google, ics } = useMemo(() => calendarLinks(text), [text]);
+  const { UI, WEDDING_DATE } = useText();
+  const [{ google, ics }] = useState(calendarLinks);
   return (
     <section>
-      <Heading eyebrow="Mark your calendar" title="Save the Date" rose />
+      <Heading eyebrow={UI.saveEyebrow} title={UI.saveTitle} rose />
       <Reveal className="mt-8">
         <NamesHeart />
       </Reveal>
@@ -416,13 +419,13 @@ export function SaveTheDate() {
             rel="noreferrer"
             className="inline-flex items-center gap-2 rounded-full bg-[linear-gradient(110deg,#b8893a,#f3d98e_45%,#c99c45)] px-5 py-2.5 font-sans text-[0.9rem] font-semibold text-[#4a1a24] shadow-[0_10px_24px_-10px_rgba(140,90,20,0.8)] transition-transform active:scale-95"
           >
-            <span aria-hidden>📅</span> Google Calendar
+            <span aria-hidden>📅</span> {UI.googleCalendar}
           </a>
           <button
             onClick={() => downloadIcs(ics)}
             className="inline-flex items-center gap-2 rounded-full border border-[#c9a24a] bg-white/80 px-5 py-2.5 font-sans text-[0.9rem] font-semibold text-[#6b3a1c] transition-transform active:scale-95"
           >
-            <span aria-hidden>🍎</span> Apple / Outlook
+            <span aria-hidden>🍎</span> {UI.appleCalendar}
           </button>
         </div>
       </PaperCard>
@@ -505,7 +508,7 @@ export function HoneymoonFund() {
                 <span>Somewhere dreamy 🌴</span>
               </div>
               <div className="mt-3 grid grid-cols-3 gap-x-3 gap-y-2.5 text-left">
-                <Field label="Passengers" value={`${NAMES.first} & ${NAMES.second}`} wide />
+                <Field label="Passengers" value={NAMES.both} wide />
                 <Field label="Flight" value="SK 1602" />
                 <Field label="Seat" value="Together" />
                 <Field label="Gate" value="Forever" />
