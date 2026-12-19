@@ -24,14 +24,15 @@ export const TRAILER = ['A Kevin Production', 'Starring Sakshi', 'Kevin & Sakshi
 /** The main invitation text (from the hand-written draft). */
 export const INVITE = {
   quote: ['“Two hearts found their way to each other,', 'and now begins a journey of… Forever.”'],
+  /** the host's line above the couple ('' = no such line) */
   host: 'Smt. Pragna Haresh Gala',
   /** “cordially invites [you | the two of you | you and your family] to grace …” — the bracket is highlighted */
   invitesBefore: 'cordially invites',
   invitesAfter: 'to grace the wedding ceremony of her son',
   /** put before each name on the main card */
   namePrefix: '',
-  /** a line after the couple ('' = none) */
-  closing: '',
+  /** a line after the couple, before and after the highlighted guests (empty = none) */
+  closing: [] as string[],
   /** by link: /one, /two (or the plain link), /family (see guest.ts) */
   invited: { one: 'you', two: 'the two of you', family: 'you and your family' },
   /** names shown in bold maroon wherever they appear (main card, Aavkaar) */
@@ -69,6 +70,8 @@ export const WORDS = {
   venueTitle: 'The Wedding Venue',
   /** big word under “Counting every second until” */
   countdownTo: 'Forever',
+  /** under the countdown ('' = none) */
+  countdownAfter: '',
 };
 
 export const MUSIC_TITLE = 'Vela Milan Ni';
@@ -167,8 +170,7 @@ export const FUND = {
   again: 'Try again 😏',
   opening: 'Opening your UPI app…',
   declined: 'Payment declined 😌',
-  /** the pop-up: a line above the big one ('' = none), the big line, the text, the button */
-  popupTop: '',
+  /** the pop-up: the big line, the text, the button */
   popupTitle: 'Your blessings are enough!',
   popupText: 'Your love and presence are the only gift we truly need as we begin our journey together. Keep your UPI PIN safe 😉',
   popupButton: 'Aww, okay ❤️',

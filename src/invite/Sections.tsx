@@ -96,6 +96,9 @@ function Parents({ children }: { children: string }) {
 
 export function Families() {
   const { INVITE, INVOCATIONS, NAMES, UI, WEDDING_DATE } = useText();
+  const guests = (
+    <mark className="relative rounded-md bg-[linear-gradient(transparent_55%,rgba(233,195,90,0.55)_55%)] px-1 font-bold whitespace-nowrap text-[#9c1f45]">{INVITE.invited[INVITED]}</mark>
+  );
   return (
     <section>
       <PaperCard>
@@ -113,7 +116,7 @@ export function Families() {
           />
         </div>
         {/* the three blessings */}
-        <div className="flex flex-col items-center gap-1">
+        <div className="gu-blessings flex flex-col items-center gap-1">
           {INVOCATIONS.map((t) => (
             <p key={t} className="font-display text-[0.98rem] leading-tight font-bold whitespace-nowrap text-[#8e2440] sm:text-[1.06rem]">
               {UI.blessingMark} {t} {UI.blessingMark}
@@ -131,13 +134,11 @@ export function Families() {
 
         <SmallFlourish />
 
-        <p className="mx-auto max-w-lg font-serif text-[1.05rem] leading-relaxed font-medium text-[#3f2a2e] sm:text-[1.12rem]">
-          <b className={`text-[1.08em] font-bold text-[#9c1f45]${INVITE.invitesBefore ? '' : ' block'}`}>{INVITE.host}</b> {INVITE.invitesBefore}{' '}
-          <mark className="relative rounded-md bg-[linear-gradient(transparent_55%,rgba(233,195,90,0.55)_55%)] px-1 font-bold whitespace-nowrap text-[#9c1f45]">
-            {INVITE.invited[INVITED]}
-          </mark>{' '}
-          {INVITE.invitesAfter}
-        </p>
+        {INVITE.host && (
+          <p className="mx-auto max-w-lg font-serif text-[1.05rem] leading-relaxed font-medium text-[#3f2a2e] sm:text-[1.12rem]">
+            <b className="text-[1.08em] font-bold text-[#9c1f45]">{INVITE.host}</b> {INVITE.invitesBefore} {guests} {INVITE.invitesAfter}
+          </p>
+        )}
 
         <div className="mt-6">
           <p className="font-script text-[clamp(3rem,13vw,3.8rem)] leading-none text-[#9c1f45]">{INVITE.namePrefix}{NAMES.first}</p>
@@ -148,7 +149,7 @@ export function Families() {
           <p className="font-script text-[clamp(3rem,13vw,3.8rem)] leading-none text-[#9c1f45]">{INVITE.namePrefix}{NAMES.second}</p>
           <Parents>{NAMES.secondParents}</Parents>
         </div>
-        {INVITE.closing && <p className="mx-auto mt-5 max-w-lg font-serif text-[1.05rem] leading-relaxed font-medium text-[#3f2a2e] [text-wrap:balance] sm:text-[1.12rem]">{INVITE.closing}</p>}
+        {INVITE.closing.length > 0 && <p className="mx-auto mt-5 max-w-lg font-serif text-[1.05rem] leading-relaxed font-medium text-[#3f2a2e] [text-wrap:balance] sm:text-[1.12rem]">{INVITE.closing[0]} {guests} {INVITE.closing[1]}</p>}
         {LAYOUT.dateOnCard && (
           <div className="mx-auto mt-7 flex w-fit items-center gap-2 text-[#a0701f] sm:gap-3">
             <span className="h-px w-5 bg-gradient-to-r from-transparent to-[#c9a24a] sm:w-14" aria-hidden />

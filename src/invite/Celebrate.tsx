@@ -383,6 +383,7 @@ function Countdown() {
           ))}
         </div>
       )}
+      {!done && WORDS.countdownAfter && <p className="mt-5 font-script text-[clamp(2rem,8.5vw,2.8rem)] leading-tight text-[#9c1f45]">{WORDS.countdownAfter}</p>}
     </div>
   );
 }
@@ -604,8 +605,7 @@ export function HoneymoonFund() {
                   <path d={HEART} fill={ROSE} />
                 </svg>
               </motion.div>
-              {FUND.popupTop && <p className="mt-3 font-guj text-[1.45rem] leading-snug font-semibold text-[#b8862a] [text-wrap:balance] sm:text-[1.6rem]">{FUND.popupTop}</p>}
-              <p className="mt-1 font-script text-[2.4rem] leading-tight text-[#9c1f45]">{FUND.popupTitle}</p>
+              <p className="gu-popup mt-1 font-script text-[2.4rem] leading-tight text-[#9c1f45]">{FUND.popupTitle}</p>
               <p className="mx-auto mt-3 max-w-xs font-serif text-[1rem] leading-relaxed font-medium text-[#4a2a30]">
                 {FUND.popupText}
               </p>

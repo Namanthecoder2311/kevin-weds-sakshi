@@ -19,14 +19,15 @@ export const TRAILER = ['કેવિન પ્રોડક્શન', 'પ્�
 /** The main invitation text. */
 export const INVITE = {
   quote: ['“બે દિલ એકબીજાને મળી ગયાં,', 'અને હવે શરૂ થઈ રહી છે એક સફર… અનંત સાથની!”'],
-  host: 'શ્રીમતી પ્રજ્ઞા હરેશ ગાલા',
-  /** nothing here puts the host on a line of her own */
+  /** no host line: the guests are named in the closing line instead */
+  host: '',
   invitesBefore: '',
-  invitesAfter: 'તેમના સુપુત્ર',
+  invitesAfter: '',
   namePrefix: 'ચિ. ',
-  closing: 'ના શુભ લગ્ન પ્રસંગે પધારી નવદંપતીને આશીર્વાદ આપવા હાર્દિક આમંત્રણ આપે છે.',
+  /** before and after the highlighted guests */
+  closing: ['ના શુભ લગ્ન પ્રસંગે', 'પધારી નવદંપતીને આશીર્વાદ આપવા હાર્દિક આમંત્રણ આપે છે.'],
   /** by link: /one, /two (and the plain link), /family */
-  invited: { one: 'આપને,', two: 'આપ બંનેને,', family: 'આપને સહપરિવાર,' },
+  invited: { one: 'આપશ્રી', two: 'આપશ્રી / બે જણ', family: 'આપશ્રી સહપરિવાર' },
   highlight: ['પ્રજ્ઞા હરેશ ગાલા'],
   brideParents: 'શ્રી અશ્વિન વાસનજી સતરા તથા શ્રીમતી અનિતા અશ્વિન સતરા ની સુપુત્રી',
   groomParents: 'સ્વ. હરેશ ચાંપશી ગાલા તથા શ્રીમતી પ્રજ્ઞા હરેશ ગાલા ના સુપુત્ર',
@@ -45,7 +46,9 @@ export const WORDS = {
   venueEyebrow: '',
   venueTitle: 'શુભ લગ્ન સ્થળ',
   /** above the countdown */
-  countdownTo: 'અમારા લગ્નના દિવસની… હવે બસ દરેક પળની રાહ છે!',
+  countdownTo: 'અમારા લગ્નના દિવસની…',
+  /** under it */
+  countdownAfter: 'હવે બસ દરેક પળની રાહ છે!',
 };
 
 /** Buttons, labels and headings (what each one is for: see UI in config.ts). */
@@ -137,8 +140,7 @@ export const FUND = {
   again: 'ફરી પ્રયત્ન કરો 😏',
   opening: 'તમારી UPI ઍપ ખૂલી રહી છે…',
   declined: 'પેમેન્ટ નામંજૂર 😌',
-  popupTop: 'આપની ઉપસ્થિતિ એજ સર્વશ્રેષ્ઠ ઉપહાર',
-  popupTitle: 'તમારા આશીર્વાદ જ પૂરતા છે!',
+  popupTitle: 'આપની ઉપસ્થિતિ એજ સર્વશ્રેષ્ઠ ઉપહાર',
   popupText: 'અમારી નવી સફરની શરૂઆતમાં તમારો પ્રેમ અને તમારી હાજરી એ જ અમારા માટે સાચી ભેટ છે. તમારો UPI પિન સાચવીને રાખજો 😉',
   popupButton: 'સારું, ભલે ❤️',
 };
