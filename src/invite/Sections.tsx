@@ -1,6 +1,6 @@
 // The scrolling invitation (reel-1 style), using the painted artwork.
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { useEffect, useRef, useState } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 import { ART, LAYOUT } from './config';
 import { digits, useText, type Text } from './language';
 import { Flourish, WaxSeal } from './ornaments';
@@ -223,21 +223,29 @@ export function Welcome() {
       <PaperCard className={LAYOUT.familiesHeading ? 'mt-8' : ''}>
         <TitleBar>{WELCOME.complimentsTitle}</TitleBar>
         {WELCOME.complimentsRight.length > 0 ? (
-          // two families side by side: left column, right column (stacked on phones)
-          <div className="mx-auto mt-5 grid w-fit justify-center gap-x-9 gap-y-1.5 font-serif text-[clamp(0.8rem,4.1vw,1rem)] font-medium text-[#33242a] sm:grid-cols-[auto_auto] sm:text-[clamp(0.8rem,1.72vw,1.03rem)]">
+          // two families with a gold line between them: side by side, or one above the other on phones
+          <div className="mx-auto mt-5 grid w-fit justify-center gap-x-9 gap-y-1.5 sm:gap-x-[17.5px] font-serif text-[clamp(0.8rem,4.1vw,1rem)] font-medium text-[#33242a] sm:grid-cols-[auto_1px_auto] sm:text-[clamp(0.8rem,1.72vw,1.03rem)]">
             {[WELCOME.compliments, WELCOME.complimentsRight].map((col, c) => (
-              <div key={c} className="space-y-1.5">
-                {col.map((n) => (
-                  <p key={n} className="whitespace-nowrap sm:flex sm:items-baseline sm:gap-2.5 sm:text-left">
-                    <span className="hidden text-[0.62rem] text-[#c9a24a] sm:inline" aria-hidden>
-                      ✦
-                    </span>
-                    <span>
-                      <Highlighted text={n} />
-                    </span>
-                  </p>
-                ))}
-              </div>
+              <Fragment key={c}>
+                {c > 0 && (
+                  <span
+                    className="family-line my-2.5 h-px w-full bg-gradient-to-r from-transparent via-[#c9a24a] to-transparent sm:my-0 sm:h-full sm:w-px sm:bg-gradient-to-b"
+                    aria-hidden
+                  />
+                )}
+                <div className="space-y-1.5">
+                  {col.map((n) => (
+                    <p key={n} className="whitespace-nowrap sm:flex sm:items-baseline sm:gap-2.5 sm:text-left">
+                      <span className="hidden text-[0.62rem] text-[#c9a24a] sm:inline" aria-hidden>
+                        ✦
+                      </span>
+                      <span>
+                        <Highlighted text={n} />
+                      </span>
+                    </p>
+                  ))}
+                </div>
+              </Fragment>
             ))}
           </div>
         ) : (
@@ -358,7 +366,7 @@ export function ThankYou() {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end end'] });
   const zoom = useTransform(scrollYProgress, [0, 1], [1.2, 1]);
-  const { launches, launch, launched } = useLanterns();
+  const { launches, launch, launched } = useLanterns(ref);
   return (
     <section ref={ref} className="relative mt-24 min-h-[max(100svh,900px)] overflow-hidden">
       <motion.div className="absolute inset-0" style={{ scale: zoom }}>
