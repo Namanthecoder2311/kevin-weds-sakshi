@@ -6,6 +6,7 @@ import { Gallery } from './invite/Gallery';
 import { HoneymoonFund, SaveTheDate } from './invite/Celebrate';
 import { Trailer } from './invite/Trailer';
 import { INTRO_TUNE, LAYOUT, MUSIC, MUSIC_TITLE } from './invite/config';
+import { Language, type Lang } from './invite/language';
 
 /** The sections between the main card and the Honeymoon Fund, in the order LAYOUT.order gives. */
 const SECTIONS = {
@@ -65,7 +66,7 @@ export default function App() {
   // `?open` skips the curtains (handy for re-visits and previews)
   const skip = typeof location !== 'undefined' && new URLSearchParams(location.search).has('open');
   const audio = useRef<HTMLAudioElement>(null); // song 2: plays from the click on the play button
-  const intro = useRef<HTMLAudioElement>(null); // song 1: the starting tune, from “Tap to begin” until the play button
+  const intro = useRef<HTMLAudioElement>(null); // song 1: the starting tune, from the language button until the play button
   const [playing, setPlaying] = useState(false);
   const [hasMusic, setHasMusic] = useState(false);
   const [nowPlaying, setNowPlaying] = useState(false);
@@ -94,8 +95,12 @@ export default function App() {
     }, 40);
   };
 
-  // “Tap to begin”: song 1 swells in
-  const beginIntro = () => {
+  // chosen on the first screen; everything below reads its words in this language
+  const [lang, setLang] = useState<Lang>('en');
+
+  // the language button: song 1 swells in
+  const beginIntro = (chosen: Lang) => {
+    setLang(chosen);
     const t = intro.current;
     if (!t) return;
     t.volume = 0;
@@ -147,6 +152,7 @@ export default function App() {
   };
 
   return (
+    <Language.Provider value={lang}>
     <main className="paper overflow-x-clip">
       {!skip && (
         <Trailer
@@ -199,5 +205,6 @@ export default function App() {
         </>
       )}
     </main>
+    </Language.Provider>
   );
 }

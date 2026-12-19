@@ -3,8 +3,8 @@
 // would-be gifters: “Pay via UPI” → “આપની ઉપસ્થિતિ એજ સર્વશ્રેષ્ઠ ઉપહાર · Your blessings are enough!”
 import { AnimatePresence, motion, useInView } from 'framer-motion';
 import confetti from 'canvas-confetti';
-import { useEffect, useRef, useState } from 'react';
-import { NAMES, VENUE, WEDDING_DATE, WORDS } from './config';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { useText, type Text } from './language';
 import { Heading, PaperCard } from './Sections';
 import { Loop, Reveal } from './smooth';
 
@@ -52,7 +52,7 @@ function Tick({ value }: { value: number }) {
 
 /* ───────── add to calendar ───────── */
 const utc = (d: Date) => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
-function calendarLinks() {
+function calendarLinks({ NAMES, VENUE, WEDDING_DATE }: Text) {
   const start = new Date(WEDDING_DATE.iso);
   const end = new Date(start.getTime() + 5.5 * 3_600_000);
   const title = `${NAMES.first} weds ${NAMES.second}`;
@@ -114,6 +114,7 @@ const BEAT = [1, 1.05, 1, 1.035, 1, 1].map((s, i) => ({ transform: `scale(${s})`
 const HEART_MASK = `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 -8 216 190"><path d="${HEART}"/></svg>`)}")`;
 
 function NamesHeart() {
+  const { NAMES } = useText();
   const [taps, setTaps] = useState(0);
   const ref = useRef<HTMLDivElement>(null);
   const seen = useInView(ref, { once: true, margin: '-60px' });
@@ -263,6 +264,7 @@ function NamesHeart() {
 }
 
 function DateBlocks() {
+  const { WEDDING_DATE } = useText();
   const blocks = [
     { top: 'Day', value: WEDDING_DATE.weekday, small: true },
     { top: 'Date', value: `${WEDDING_DATE.day}`, sup: WEDDING_DATE.suffix },
@@ -303,6 +305,7 @@ function DateBlocks() {
 
 /** A printed wall-calendar page: month band, Sunday-first week, ruled boxes, the wedding day as a heart. */
 function CalendarPage() {
+  const { WEDDING_DATE } = useText();
   const month = new Date(WEDDING_DATE.iso).getMonth();
   const year = WEDDING_DATE.year;
   const lead = new Date(year, month, 1).getDay(); // days of the previous month in the first row
@@ -358,6 +361,7 @@ function CalendarPage() {
 }
 
 function Countdown() {
+  const { WEDDING_DATE, WORDS } = useText();
   const ref = useRef<HTMLDivElement>(null);
   const { done, parts } = useCountdown(WEDDING_DATE.iso, useInView(ref));
   return (
@@ -381,7 +385,9 @@ function Countdown() {
 }
 
 export function SaveTheDate() {
-  const [{ google, ics }] = useState(calendarLinks);
+  const text = useText();
+  const { WEDDING_DATE } = text;
+  const { google, ics } = useMemo(() => calendarLinks(text), [text]);
   return (
     <section>
       <Heading eyebrow="Mark your calendar" title="Save the Date" rose />
@@ -448,6 +454,7 @@ function Barcode() {
 }
 
 export function HoneymoonFund() {
+  const { NAMES } = useText();
   const [stage, setStage] = useState<Stage>('idle');
 
   const pay = () => {

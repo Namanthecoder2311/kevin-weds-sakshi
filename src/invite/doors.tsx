@@ -2,7 +2,7 @@
 // Tap → the wax seal cracks in two (each half stays on its own door) → the doors swing open in 3D,
 // golden light pours through the gap and gold dust bursts out.
 import { AnimatePresence, motion } from 'framer-motion';
-import { NAMES } from './config';
+import { useText } from './language';
 import { Blessings, GuestPlaque } from './GuestPlaque';
 import { Mandala } from './ornaments';
 import { SkSeal } from './SkEmblem';
@@ -151,6 +151,7 @@ function GoldDust() {
 }
 
 export function Doors({ open, onOpen, skip }: { open: boolean; onOpen: () => void; skip: boolean }) {
+  const { NAMES } = useText();
   return (
     <div className="absolute inset-0 z-[2]" style={{ perspective: 1400 }}>
       {/* light pouring through the gap */}

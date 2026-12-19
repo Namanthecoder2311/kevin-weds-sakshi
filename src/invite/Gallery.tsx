@@ -2,12 +2,13 @@
 // slow Ken Burns zoom on the photo in front, glossy reflection, tap for a full-screen view.
 import { AnimatePresence, motion, useInView, type PanInfo } from 'framer-motion';
 import { useEffect, useRef, useState } from 'react';
-import { PHOTOS } from './config';
+import { useText } from './language';
 import { Reveal } from './smooth';
 
 const wrap = (i: number, n: number) => ((i % n) + n) % n;
 
 export function Gallery() {
+  const { PHOTOS } = useText();
   const n = PHOTOS.length;
   const [idx, setIdx] = useState(0);
   const [open, setOpen] = useState<number | null>(null);

@@ -3,7 +3,7 @@
 import confetti from 'canvas-confetti';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useId, useState } from 'react';
-import { NAMES } from './config';
+import { useText } from './language';
 import { GUEST } from './guest';
 import { Loop } from './smooth';
 
@@ -110,6 +110,7 @@ export function WishLanterns({ launches }: { launches: number[] }) {
 
 /** Button + thank-you line; the lanterns themselves render through WishLanterns. */
 export function LanternButton({ onLaunch, launched }: { onLaunch: () => void; launched: boolean }) {
+  const { NAMES } = useText();
   return (
     <div className="mt-5 flex flex-col items-center">
       <Loop frames={[1, 1.04, 1].map((s) => ({ transform: `scale(${s})` }))} ms={2400}>

@@ -1,7 +1,8 @@
 // Shared opening pieces: image loader, cover painting, SK logo + names and birds.
 import { motion } from 'framer-motion';
 import { useEffect, useState } from 'react';
-import { ART, NAMES } from './config';
+import { ART } from './config';
+import { useText } from './language';
 import { SkMedallion } from './SkEmblem';
 
 /** true once loaded, false if missing, null while checking */
@@ -87,6 +88,7 @@ export function SoftPainting({ className = '' }: { className?: string }) {
 }
 
 export function CoverPainting({ className }: { className?: string }) {
+  const { NAMES } = useText();
   const ok = useImage(ART.cover);
   return (
     <div className={className}>
@@ -97,6 +99,7 @@ export function CoverPainting({ className }: { className?: string }) {
 
 /** Over the painting once the doors open: the couple's SK logo in a small medallion, and “Sakshi & Kevin” beneath it. */
 export function InvitedFrame() {
+  const { NAMES } = useText();
   return (
     <div className="relative mx-auto flex w-[min(90vw,460px)] flex-col items-center text-center">
       {/* soft light behind the names only, so they read over the sky */}

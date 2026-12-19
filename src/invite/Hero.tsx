@@ -2,7 +2,8 @@
 // and “The wedding of Sakshi with Kevin” writes itself in beneath it.
 import { AnimatePresence, motion, useMotionValueEvent, useScroll, useTransform } from 'framer-motion';
 import { memo, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { ART, NAMES } from './config';
+import { ART } from './config';
+import { useText } from './language';
 import { Birds, CoverPainting, InvitedFrame, SoftPainting, useImage } from './opening';
 import { Loop } from './smooth';
 import { Doors } from './doors';
@@ -32,6 +33,7 @@ function useStage(ref: React.RefObject<HTMLDivElement | null>) {
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 
 export const Hero = memo(function Hero({ skip, onOpen, autoOpen = false }: { skip: boolean; onOpen: () => void; autoOpen?: boolean }) {
+  const { NAMES } = useText();
   const ref = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const { w, h } = useStage(stage);

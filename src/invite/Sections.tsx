@@ -1,7 +1,8 @@
 // The scrolling invitation (reel-1 style), using the painted artwork.
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { useEffect, useRef, useState } from 'react';
-import { ART, HOME_VENUE, INVITE, INVOCATIONS, LAYOUT, WORDS, NAMES, THANK_YOU, VENUE, WEDDING_DATE, WEDDING_DAY, WELCOME } from './config';
+import { ART, LAYOUT } from './config';
+import { useText, type Text } from './language';
 import { Flourish, WaxSeal } from './ornaments';
 import { CoverPainting, SoftPainting } from './opening';
 import { Reveal, whenNearAndStill } from './smooth';
@@ -74,9 +75,9 @@ function SmallFlourish() {
 }
 
 /** Names guests should notice first: shown in bold maroon wherever they appear. */
-const HIGHLIGHT = INVITE.highlight;
 function Highlighted({ text }: { text: string }) {
-  const name = HIGHLIGHT.find((h) => text.includes(h));
+  const { INVITE } = useText();
+  const name = INVITE.highlight.find((h) => text.includes(h));
   if (!name) return <>{text}</>;
   const [before, after] = text.split(name);
   return (
@@ -94,6 +95,7 @@ function Parents({ children }: { children: string }) {
 }
 
 export function Families() {
+  const { INVITE, INVOCATIONS, NAMES, WEDDING_DATE } = useText();
   return (
     <section>
       <PaperCard>
@@ -163,6 +165,7 @@ export function Families() {
 
 /* ───────── wedding-day programme: Jaan Swagat and the four timings ───────── */
 export function WeddingDay() {
+  const { WEDDING_DAY } = useText();
   return (
     <section>
       <Heading eyebrow="" title="The Wedding Day" rose />
@@ -211,6 +214,7 @@ function NameChips({ names, tone }: { names: string[]; tone: 'rose' | 'gold' }) 
 }
 
 export function Welcome() {
+  const { WELCOME } = useText();
   return (
     <section>
       {LAYOUT.familiesHeading && <Heading eyebrow="With love & respect" title="Aavkaar" sub="The families who await you" />}
@@ -269,12 +273,12 @@ export function Welcome() {
 }
 
 /* ───────── how to reach: live map, wedding venue or home ───────── */
-const PLACES = [
+const places = ({ VENUE, HOME_VENUE }: Text) => [
   { id: 'wedding', tab: 'Wedding', title: VENUE.name, lines: [VENUE.address, `🚗 ${VENUE.note}`], embed: VENUE.embedUrl, maps: VENUE.mapsUrl },
   { id: 'home', tab: 'Haldi · Samota · Mehendi', title: HOME_VENUE.name, lines: [HOME_VENUE.label, HOME_VENUE.address, HOME_VENUE.landmark], embed: HOME_VENUE.embedUrl, maps: HOME_VENUE.mapsUrl },
 ].filter((x) => LAYOUT.homeMap || x.id !== 'home');
 
-function PlaceText({ p, className = '' }: { p: (typeof PLACES)[number]; className?: string }) {
+function PlaceText({ p, className = '' }: { p: ReturnType<typeof places>[number]; className?: string }) {
   return (
     <div className={`mx-auto max-w-md px-6 text-center ${className}`}>
       <p className="font-script text-[2.2rem] leading-none text-[#9c1f45]">{p.title}</p>
@@ -288,6 +292,9 @@ function PlaceText({ p, className = '' }: { p: (typeof PLACES)[number]; classNam
 }
 
 export function Venue() {
+  const text = useText();
+  const { WORDS } = text;
+  const PLACES = places(text);
   const [which, setWhich] = useState(0);
   const p = PLACES[which];
   return (
@@ -344,6 +351,7 @@ function MapFrame({ title, src }: { title: string; src: string }) {
 
 /* ───────── thank you (bookend over the painting) ───────── */
 export function ThankYou() {
+  const { NAMES, THANK_YOU } = useText();
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end end'] });
   const zoom = useTransform(scrollYProgress, [0, 1], [1.2, 1]);
