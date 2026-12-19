@@ -30,7 +30,6 @@ export const INVITE = {
   invitesAfter: 'to grace the wedding ceremony of her son',
   twoOfYou: 'the two of you',
   family: 'your family',
-  twoGuestsNote: 'This invitation is extended to two guests only.',
   /** names shown in bold maroon wherever they appear (main card, Aavkaar) */
   highlight: ['Pragna Haresh Gala'],
   brideParents: 'Daughter of Mr. Ashwin Vasanji Satra & Mrs. Anita Ashwin Satra',
