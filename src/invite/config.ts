@@ -28,7 +28,7 @@ export const INVITE = {
   /** “cordially invites [you | the two of you | you and your family] to grace …” — the bracket is highlighted */
   invitesBefore: 'cordially invites',
   invitesAfter: 'to grace the wedding ceremony of her son',
-  /** by link: /one, the plain link, /family (see guest.ts) */
+  /** by link: /one, /two (or the plain link), /family (see guest.ts) */
   invited: { one: 'you', two: 'the two of you', family: 'you and your family' },
   /** names shown in bold maroon wherever they appear (main card, Aavkaar) */
   highlight: ['Pragna Haresh Gala'],

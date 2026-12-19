@@ -13,13 +13,14 @@ function readGuest(): string {
 
 export const GUEST = readGuest();
 
-/** Who the invitation is for, from the link: /one = one person, /family = the whole family, / = two guests.
+/** Who the invitation is for, from the link: /one = one person, /two = two guests, /family = the whole family.
+ *  The plain link is for two guests as well.
  *  On the plain link, `&family` or a name that says “Family” (e.g. “Sharma Family”) also makes it a family one.
- *  (vercel.json lets the host open /one and /family.) */
+ *  (vercel.json lets the host open these addresses.) */
 function readInvited(): 'one' | 'two' | 'family' {
   if (typeof location === 'undefined') return 'two';
   const page = location.pathname.replace(/\//g, '').toLowerCase();
-  if (page === 'one' || page === 'family') return page;
+  if (page === 'one' || page === 'two' || page === 'family') return page;
   return new URLSearchParams(location.search).has('family') || /\bfamily\b/i.test(GUEST) ? 'family' : 'two';
 }
 
