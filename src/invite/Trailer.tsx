@@ -3,7 +3,7 @@
 // gold play button. Pressing it (or “Skip intro”) starts the song and goes on to the doors.
 import { AnimatePresence, motion } from 'framer-motion';
 import { useEffect, useState } from 'react';
-import { GUJARATI_READY, useText, type Lang } from './language';
+import { useText, type Lang } from './language';
 import { Loop } from './smooth';
 
 const ON = 1900; // how long each title stays up (ms), fades included
@@ -11,7 +11,7 @@ const ON_GU = 2600; // the Gujarati titles are longer to read
 const GAP = 450; // black between titles
 
 /** One half of the first screen: the whole half can be pressed. */
-function StartButton({ label, lang, gujarati, onClick }: { label: string; lang?: Lang; gujarati?: string; onClick: () => void }) {
+function StartButton({ label, lang, onClick }: { label: string; lang: Lang; onClick: () => void }) {
   return (
     <button onClick={onClick} className="flex min-h-0 flex-1 flex-col items-center justify-center gap-[clamp(0.6rem,2.2svh,1.25rem)] px-5 transition-colors hover:bg-white/[0.03] active:bg-white/[0.06]">
       <span className="relative grid aspect-square w-[clamp(52px,min(21vw,13svh),104px)] place-items-center rounded-full border border-[#ecc372]/70 text-[clamp(1.3rem,min(6vw,4svh),2.1rem)] text-[#ecc372]" aria-hidden>
@@ -28,11 +28,6 @@ function StartButton({ label, lang, gujarati, onClick }: { label: string; lang?:
         ▶
       </span>
       <span lang={lang} className="text-center font-trailer text-[clamp(1.4rem,6.4vw,2.7rem)] leading-[1.1] tracking-[0.08em] uppercase [text-wrap:balance]">{label}</span>
-      {gujarati && (
-        <span lang="gu" className="text-center font-guj text-[clamp(1.02rem,4.6vw,1.6rem)] leading-snug font-semibold text-[#ecc372]">
-          {gujarati}
-        </span>
-      )}
     </button>
   );
 }
@@ -89,7 +84,7 @@ export function Trailer({ onBegin, onPlay }: { onBegin: (lang: Lang) => void; on
             <AnimatePresence>
               {!started && (
                 <motion.div key="begin" className="absolute inset-0 flex flex-col text-[#f5ebde]" exit={{ opacity: 0, transition: { duration: 0.5 } }}>
-                  <StartButton onClick={() => begin('en')} label="Click here for English" />
+                  <StartButton onClick={() => begin('en')} lang="en" label="Click here for English" />
                   {/* a gold line between the two halves */}
                   <div className="pointer-events-none flex items-center gap-3 px-5" aria-hidden>
                     <span className="h-px flex-1 bg-gradient-to-r from-transparent to-[#ecc372]/60" />
@@ -103,11 +98,7 @@ export function Trailer({ onBegin, onPlay }: { onBegin: (lang: Lang) => void; on
                     </Loop>
                     <span className="h-px flex-1 bg-gradient-to-l from-transparent to-[#ecc372]/60" />
                   </div>
-                  {GUJARATI_READY ? (
-                    <StartButton onClick={() => begin('gu')} lang="gu" label="ગુજરાતી માટે અહીંયા પ્રેસ કરો" />
-                  ) : (
-                    <StartButton onClick={() => begin('gu')} label="Gujrati maate aiya press karo" gujarati="ગુજરાતી માટે અહીંયા પ્રેસ કરો" />
-                  )}
+                  <StartButton onClick={() => begin('gu')} lang="gu" label="ગુજરાતી માટે અહીંયા પ્રેસ કરો" />
                 </motion.div>
               )}
             </AnimatePresence>
@@ -185,9 +176,9 @@ export function Trailer({ onBegin, onPlay }: { onBegin: (lang: Lang) => void; on
 
             <button
               onClick={play}
-              className="absolute right-[clamp(1rem,2vw,1.6rem)] bottom-[clamp(1rem,3svh,2rem)] z-[1] font-mono2 text-[0.7rem] font-bold tracking-[0.22em] text-[#f5ebde]/35 uppercase transition-colors hover:text-[#f5ebde]/70"
+              className="gu-label absolute right-[clamp(1rem,2vw,1.6rem)] bottom-[clamp(1rem,3svh,2rem)] z-[1] font-mono2 text-[0.7rem] font-bold tracking-[0.22em] text-[#f5ebde]/35 uppercase transition-colors hover:text-[#f5ebde]/70"
             >
-              Skip intro
+              {UI.skipIntro}
             </button>
           </motion.div>
         )}

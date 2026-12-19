@@ -5,8 +5,8 @@ import { Divider, Families, ThankYou, Venue, WeddingDay, Welcome } from './invit
 import { Gallery } from './invite/Gallery';
 import { HoneymoonFund, SaveTheDate } from './invite/Celebrate';
 import { Trailer } from './invite/Trailer';
-import { INTRO_TUNE, LAYOUT, MUSIC, MUSIC_TITLE } from './invite/config';
-import { GUJARATI_READY, Language, type Lang } from './invite/language';
+import { INTRO_TUNE, LAYOUT, MUSIC } from './invite/config';
+import { Language, TEXT, type Lang } from './invite/language';
 
 /** The sections between the main card and the Honeymoon Fund, in the order LAYOUT.order gives. */
 const SECTIONS = {
@@ -97,6 +97,11 @@ export default function App() {
 
   // chosen on the first screen; everything below reads its words in this language
   const [lang, setLang] = useState<Lang>('en');
+  const { UI } = TEXT[lang];
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    document.title = UI.tabTitle;
+  }, [lang, UI]);
 
   // the language button: song 1 swells in
   const beginIntro = (chosen: Lang) => {
@@ -153,7 +158,7 @@ export default function App() {
 
   return (
     <Language.Provider value={lang}>
-    <main className="paper overflow-x-clip" lang={lang === 'gu' && GUJARATI_READY ? 'gu' : undefined}>
+    <main className="paper overflow-x-clip" lang={lang}>
       {!skip && (
         <Trailer
           onBegin={beginIntro}
@@ -181,14 +186,14 @@ export default function App() {
               >
                 <span className="text-[#b8893a]">♪</span>
                 <span>
-                  Now playing · <b className="font-semibold text-[#9c1f45]">{MUSIC_TITLE}</b>
+                  {UI.nowPlaying} · <b className="font-semibold text-[#9c1f45]">{UI.songTitle}</b>
                 </span>
               </motion.div>
             )}
           </AnimatePresence>
           <button
             onClick={toggle}
-            aria-label={playing ? 'Pause music' : 'Play music'}
+            aria-label={playing ? UI.aria.pauseMusic : UI.aria.playMusic}
             className="fixed right-4 bottom-4 z-40 grid h-11 w-11 place-items-center rounded-full border border-[#e7c977]/70 bg-white/95 text-[#9c1f45] shadow-lg"
           >
             {playing && <span className="music-halo pointer-events-none absolute inset-0 rounded-full" aria-hidden />}

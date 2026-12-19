@@ -67,7 +67,7 @@ function fireworks() {
 
 /** Lanterns rising inside a positioned parent (the Thank-You section). */
 export function WishLanterns({ launches }: { launches: number[] }) {
-  const label = GUEST ? `From ${GUEST}` : 'With love';
+  const label = useText().LANTERN.from(GUEST);
   // rise distance in pixels (viewport units don't interpolate in the animation library)
   const H = typeof window === 'undefined' ? 800 : window.innerHeight;
   return (
@@ -110,7 +110,7 @@ export function WishLanterns({ launches }: { launches: number[] }) {
 
 /** Button + thank-you line; the lanterns themselves render through WishLanterns. */
 export function LanternButton({ onLaunch, launched }: { onLaunch: () => void; launched: boolean }) {
-  const { NAMES } = useText();
+  const { LANTERN } = useText();
   return (
     <div className="mt-5 flex flex-col items-center">
       <Loop frames={[1, 1.04, 1].map((s) => ({ transform: `scale(${s})` }))} ms={2400}>
@@ -118,7 +118,7 @@ export function LanternButton({ onLaunch, launched }: { onLaunch: () => void; la
           onClick={onLaunch}
           className="rounded-full bg-[linear-gradient(110deg,#d9531f,#f39a3d_50%,#e46a2a)] px-6 py-3 font-sans text-[0.98rem] font-semibold text-white shadow-[0_12px_30px_-8px_rgba(226,87,43,0.85)] ring-2 ring-[#ffd28a]/60 transition-transform active:scale-95"
         >
-          🏮 {launched ? 'Release another lantern' : 'Release a wish lantern'}
+          🏮 {launched ? LANTERN.releaseAgain : LANTERN.release}
         </button>
       </Loop>
       <AnimatePresence>
@@ -130,7 +130,7 @@ export function LanternButton({ onLaunch, launched }: { onLaunch: () => void; la
             exit={{ opacity: 0 }}
             transition={{ delay: 7.6, duration: 0.8 }}
           >
-            ✨ Your blessings are on their way to {NAMES.both}
+            ✨ {LANTERN.onTheWay}
           </motion.p>
         )}
       </AnimatePresence>

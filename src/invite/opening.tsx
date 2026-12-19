@@ -88,11 +88,11 @@ export function SoftPainting({ className = '' }: { className?: string }) {
 }
 
 export function CoverPainting({ className }: { className?: string }) {
-  const { NAMES } = useText();
+  const { UI } = useText();
   const ok = useImage(ART.cover);
   return (
     <div className={className}>
-      {ok ? <img src={ART.cover} alt={`${NAMES.first} and ${NAMES.second} on the palace terrace`} className="h-full w-full object-cover object-bottom" /> : <FallbackScene />}
+      {ok ? <img src={ART.cover} alt={UI.aria.painting} className="h-full w-full object-cover object-bottom" /> : <FallbackScene />}
     </div>
   );
 }

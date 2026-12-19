@@ -15,8 +15,8 @@ export const SIDE = 'groom' as 'bride' | 'groom';
 
 /** Top of the main invitation: the three blessings in English (same as the Gujarati above the doors). */
 export const INVOCATIONS = ['Shree Vishal Mata Namah', 'Shree Ganeshay Namah', 'Shree Mahaviray Namah'];
-/** Gujarati blessings above the palace doors (left, centre, right). */
-export const BLESSINGS = ['શ્રી વિશલ માતા નમઃ', 'શ્રી ગણેશાય નમઃ', 'શ્રી મહાવીરાય નમઃ'];
+/** The blessings above the palace doors (left, centre, right): the English invitation shows English only. */
+export const BLESSINGS = INVOCATIONS;
 
 /** Movie-trailer title cards shown before the doors, then the “Play the trailer” button. */
 export const TRAILER = ['A Kevin Production', 'Starring Sakshi', 'Kevin & Sakshi', 'Coming soon to your hearts'];
@@ -43,8 +43,8 @@ export const INVITE = {
 /** The couple in this side's order, with each one's parents line for the main card. */
 export const NAMES =
   SIDE === 'bride'
-    ? { first: COUPLE.bride, second: COUPLE.groom, both: `${COUPLE.bride} & ${COUPLE.groom}`, firstParents: INVITE.brideParents, secondParents: INVITE.groomParents }
-    : { first: COUPLE.groom, second: COUPLE.bride, both: `${COUPLE.groom} & ${COUPLE.bride}`, firstParents: INVITE.groomParents, secondParents: INVITE.brideParents };
+    ? { first: COUPLE.bride, second: COUPLE.groom, both: `${COUPLE.bride} & ${COUPLE.groom}`, signed: `${COUPLE.bride} & ${COUPLE.groom}`, firstParents: INVITE.brideParents, secondParents: INVITE.groomParents }
+    : { first: COUPLE.groom, second: COUPLE.bride, both: `${COUPLE.groom} & ${COUPLE.bride}`, signed: `${COUPLE.groom} & ${COUPLE.bride}`, firstParents: INVITE.groomParents, secondParents: INVITE.brideParents };
 
 /** Layout choices for this side. The section code is shared by both folders; only these differ. */
 export const LAYOUT = {
@@ -70,6 +70,8 @@ export const WORDS = {
   /** big word under “Counting every second until” */
   countdownTo: 'Forever',
 };
+
+export const MUSIC_TITLE = 'Vela Milan Ni';
 
 /** Buttons, labels and headings. */
 export const UI = {
@@ -105,6 +107,79 @@ export const UI = {
   appleCalendar: 'Apple / Outlook',
   weddingDay: 'The Wedding Day',
   directions: 'Get directions',
+  loadingMap: 'Loading the map…',
+  skipIntro: 'Skip intro',
+  nowPlaying: 'Now playing',
+  songTitle: MUSIC_TITLE,
+  dayIsHere: 'The day is here',
+  justMarried: 'Just Married! 💍',
+  speciallyFor: 'Specially for',
+  dear: (name: string) => `Dear ${name},`,
+  thankYou: 'Thank You',
+  /** the entry saved to the guest's calendar */
+  calendarTitle: `${NAMES.first} weds ${NAMES.second}`,
+  calendarNote: 'Jaan Swagat at 4:30 pm. With love, the Satra & Gala families.',
+  tabTitle: 'Kevin weds Sakshi',
+  /** read aloud by screen readers */
+  aria: {
+    ganesh: 'Shree Ganesh',
+    heart: `${NAMES.first} with ${NAMES.second}: tap for hearts`,
+    map: 'Map to',
+    weddingMap: 'Wedding',
+    logo: 'Sakshi and Kevin monogram',
+    seal: 'Sakshi and Kevin seal',
+    painting: `${NAMES.first} and ${NAMES.second} on the palace terrace`,
+    playMusic: 'Play music',
+    pauseMusic: 'Pause music',
+    viewPhoto: 'View photo',
+    showPhoto: 'Show photo',
+    goToPhoto: 'Go to photo',
+    previousPhoto: 'Previous photo',
+    nextPhoto: 'Next photo',
+    close: 'Close',
+  },
+};
+
+/** The photo section. */
+export const MOMENTS = {
+  eyebrow: 'Captured moments',
+  title: 'Our Moments',
+  sub: 'Swipe through our story · tap a photo to see it bigger',
+};
+
+/** The honeymoon fund: heading, boarding pass, button and its little joke. */
+export const FUND = {
+  eyebrow: 'Gifts & blessings',
+  title: 'Honeymoon Funds',
+  sub: 'Help us fly off as Mr & Mrs',
+  airline: 'SK Airways',
+  pass: 'Boarding pass',
+  from: 'MUM',
+  fromNote: 'Mumbai',
+  toNote: 'Somewhere dreamy 🌴',
+  passengers: 'Passengers',
+  flight: ['Flight', 'SK 1602'],
+  seat: ['Seat', 'Together'],
+  gate: ['Gate', 'Forever'],
+  travelClass: ['Class', 'First Love'],
+  stamp: ['Blessings only', 'No gifts please'],
+  pay: 'Pay via UPI',
+  again: 'Try again 😏',
+  opening: 'Opening your UPI app…',
+  declined: 'Payment declined 😌',
+  /** the pop-up: a line above the big one ('' = none), the big line, the text, the button */
+  popupTop: '',
+  popupTitle: 'Your blessings are enough!',
+  popupText: 'Your love and presence are the only gift we truly need as we begin our journey together. Keep your UPI PIN safe 😉',
+  popupButton: 'Aww, okay ❤️',
+};
+
+/** The wish lanterns at the very end. */
+export const LANTERN = {
+  release: 'Release a wish lantern',
+  releaseAgain: 'Release another lantern',
+  onTheWay: `Your blessings are on their way to ${NAMES.both}`,
+  from: (guest: string) => (guest ? `From ${guest}` : 'With love'),
 };
 
 /** The wedding day itself (shown in “Save the Date” and used for the countdown). */
@@ -238,7 +313,7 @@ export const VENUE = {
   address: 'Link Road, below Mandapeshwar Metro Station, Ganpat Patil Nagar, Borivali (West), Mumbai – 400103',
   note: 'Valet parking available',
   /** Live map shown on the page (Google Maps embed, no key needed) */
-  embedUrl: 'https://maps.google.com/maps?q=Celebration%20Lawn%2C%20Link%20Road%2C%20Borivali%20West%2C%20Mumbai%20400103&z=16&output=embed',
+  embedUrl: 'https://maps.google.com/maps?q=Celebration%20Lawn%2C%20Link%20Road%2C%20Borivali%20West%2C%20Mumbai%20400103&z=16&hl=en&output=embed',
   /** Google Maps link for “Open live location” */
   mapsUrl: WEDDING_MAPS,
 };
@@ -251,7 +326,7 @@ export const HOME_VENUE = {
   landmark: 'Opposite Canara Bank',
   mapsUrl: HOME_MAPS,
   /** Address search at street zoom, so the red Bharat Kunj pin and nearby roads are visible */
-  embedUrl: 'https://maps.google.com/maps?q=Bharat%20Kunj%2C%20Shraddhanand%20Road%2C%20Vile%20Parle%20East%2C%20Mumbai%20400057&z=17&output=embed',
+  embedUrl: 'https://maps.google.com/maps?q=Bharat%20Kunj%2C%20Shraddhanand%20Road%2C%20Vile%20Parle%20East%2C%20Mumbai%20400057&z=17&hl=en&output=embed',
 };
 
 /** Photos for the “Our Moments” gallery (public/photos). ✏️ captions are editable. */
@@ -271,7 +346,6 @@ export const PHOTOS: { src: string; caption: string; pos: string }[] = [
 /** The starting tune under the trailer's title cards (fades out when the play button is pressed). */
 export const INTRO_TUNE = '/intro.mp3';
 export const MUSIC = '/vela-milan-ni-5.mp3';
-export const MUSIC_TITLE = 'Vela Milan Ni';
 
 /** Paintings made with ChatGPT / Gemini (see ART_PROMPTS.md). Missing files fall back gracefully. */
 export const ART = {
@@ -283,4 +357,4 @@ export const ART = {
   ganesh: '/art/ganesh.webp',
 };
 
-export const THANK_YOU = 'Your love, blessings & presence mean the world to us. Thank you for being a part of our forever.';
+export const THANK_YOU: string = 'Your love, blessings & presence mean the world to us. Thank you for being a part of our forever.';

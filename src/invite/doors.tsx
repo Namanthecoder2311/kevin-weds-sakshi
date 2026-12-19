@@ -189,7 +189,7 @@ export function Doors({ open, onOpen, skip }: { open: boolean; onOpen: () => voi
             <div className="absolute inset-x-0 top-[calc(50%+clamp(70px,19vw,100px))] flex flex-col items-center">
               <button
                 onClick={onOpen}
-                className="rounded-full bg-[#fffaf2]/95 px-7 py-2.5 font-script text-[clamp(1.5rem,6vw,2rem)] leading-none text-[#4a1a24] shadow-[0_10px_26px_rgba(0,0,0,0.45)]"
+                className="rounded-full bg-[#fffaf2]/95 px-7 py-2.5 gu-seal font-script text-[clamp(1.5rem,6vw,2rem)] leading-none text-[#4a1a24] shadow-[0_10px_26px_rgba(0,0,0,0.45)]"
               >
                 {UI.openInvitation}
               </button>

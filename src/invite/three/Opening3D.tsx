@@ -117,7 +117,7 @@ export function Opening3D({ onReady, onOpen, onDone, onFail, autoOpen = false }:
               <Loop frames={[{ transform: 'none' }, { transform: 'translateY(-4px)' }, { transform: 'none' }]} ms={2200}>
                 <button
                   aria-label={UI.openInvitation}
-                  className="pointer-events-auto rounded-full bg-[#fffaf2]/95 px-7 py-2.5 font-script text-[clamp(1.5rem,6vw,2rem)] leading-none text-[#4a1a24] shadow-[0_10px_30px_rgba(0,0,0,0.55)]"
+                  className="pointer-events-auto rounded-full bg-[#fffaf2]/95 px-7 py-2.5 gu-seal font-script text-[clamp(1.5rem,6vw,2rem)] leading-none text-[#4a1a24] shadow-[0_10px_30px_rgba(0,0,0,0.55)]"
                   onClick={open}
                 >
                   {UI.openInvitation}

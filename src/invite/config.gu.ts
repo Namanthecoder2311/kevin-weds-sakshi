@@ -1,8 +1,7 @@
 // ─────────────────────────────────────────────────────────────
 //  THE GUJARATI INVITATION: its own copy of all the words.
 //  Changing anything here never changes the English (config.ts).
-//  Used on the two-guest link only (see language.ts). Lines still in
-//  English are waiting for their Gujarati words.
+//  Everything a guest can see has to be in Gujarati here.
 // ─────────────────────────────────────────────────────────────
 import { COUPLE as ENGLISH_COUPLE, HOME_VENUE as HOME, PHOTOS as PICTURES, SIDE, VENUE as PLACE } from './config';
 
@@ -26,19 +25,19 @@ export const INVITE = {
   invitesAfter: 'તેમના સુપુત્ર',
   namePrefix: 'ચિ. ',
   closing: 'ના શુભ લગ્ન પ્રસંગે પધારી નવદંપતીને આશીર્વાદ આપવા હાર્દિક આમંત્રણ આપે છે.',
-  /** one and family: their Gujarati has not been given yet, so those links show the English copy */
-  invited: { one: 'you', two: 'આપ બંનેને,', family: 'you and your family' },
+  /** by link: /one, /two (and the plain link), /family */
+  invited: { one: 'આપને,', two: 'આપ બંનેને,', family: 'આપને સહપરિવાર,' },
   highlight: ['પ્રજ્ઞા હરેશ ગાલા'],
   brideParents: 'શ્રી અશ્વિન વાસનજી સતરા તથા શ્રીમતી અનિતા અશ્વિન સતરા ની સુપુત્રી',
   groomParents: 'સ્વ. હરેશ ચાંપશી ગાલા તથા શ્રીમતી પ્રજ્ઞા હરેશ ગાલા ના સુપુત્ર',
 };
 
 /** The couple in this side’s order, with each one’s parents line.
- *  `both` is for the boarding pass, Thank You and lantern, which are still in English. */
+ *  `both` is for the boarding pass, `signed` for the Thank You card. */
 export const NAMES =
   SIDE === 'bride'
-    ? { first: COUPLE.bride, second: COUPLE.groom, both: 'Sakshi & Kevin', firstParents: INVITE.brideParents, secondParents: INVITE.groomParents }
-    : { first: COUPLE.groom, second: COUPLE.bride, both: 'Kevin & Sakshi', firstParents: INVITE.groomParents, secondParents: INVITE.brideParents };
+    ? { first: COUPLE.bride, second: COUPLE.groom, both: 'સાક્ષી અને કેવિન', signed: 'સાક્ષી ❤️ કેવિન', firstParents: INVITE.brideParents, secondParents: INVITE.groomParents }
+    : { first: COUPLE.groom, second: COUPLE.bride, both: 'કેવિન અને સાક્ષી', signed: 'કેવિન ❤️ સાક્ષી', firstParents: INVITE.groomParents, secondParents: INVITE.brideParents };
 
 /** Small headings. */
 export const WORDS = {
@@ -69,7 +68,7 @@ export const UI = {
   scrollMore: 'નીચે સ્ક્રોલ કરો',
   saveEyebrow: '',
   saveTitle: 'તારીખ યાદ રાખજો… અમારો ખાસ દિવસ આવી રહ્યો છે!',
-  heartTaps: ['દિલ પર ટૅપ કરો ♥', 'અજી એક વાર ♥', 'So much love! 💞'],
+  heartTaps: ['દિલ પર ટૅપ કરો ♥', 'અજી એક વાર ♥', 'ખૂબ ખૂબ પ્રેમ! 💞'],
   dateTiles: ['વાર', 'તારીખ', 'મહિનો', 'વર્ષ'],
   week: ['રવિ', 'સોમ', 'મંગળ', 'બુધ', 'ગુરુ', 'શુક્ર', 'શનિ'],
   monthComma: ',',
@@ -79,6 +78,77 @@ export const UI = {
   appleCalendar: 'એપલ / આઉટલુક',
   weddingDay: 'લગ્નનો દિવસ',
   directions: 'રસ્તો જુઓ',
+  loadingMap: 'નકશો ખૂલી રહ્યો છે…',
+  skipIntro: 'આગળ વધો',
+  nowPlaying: 'હાલ વાગી રહ્યું છે',
+  songTitle: 'વેળા મિલનની',
+  dayIsHere: 'એ શુભ દિવસ આવી ગયો',
+  justMarried: 'શુભ લગ્ન! 💍',
+  speciallyFor: 'ખાસ આપના માટે',
+  dear: (name: string) => `પ્રિય ${name},`,
+  /** no heading: the thanks are in the text itself */
+  thankYou: '',
+  calendarTitle: 'કેવિન અને સાક્ષીના શુભ લગ્ન',
+  calendarNote: 'જાનનું સ્વાગત ૪:૩૦ કલાકે. સતરા અને ગાલા પરિવાર તરફથી પ્રેમ સાથે.',
+  tabTitle: 'કેવિન અને સાક્ષીના શુભ લગ્ન',
+  aria: {
+    ganesh: 'શ્રી ગણેશ',
+    heart: 'કેવિન અને સાક્ષી: દિલ પર ટૅપ કરો',
+    map: 'નકશો:',
+    weddingMap: 'લગ્ન',
+    logo: 'સાક્ષી અને કેવિનનો લોગો',
+    seal: 'સાક્ષી અને કેવિનનું સીલ',
+    painting: 'મહેલની અગાશી પર કેવિન અને સાક્ષી',
+    playMusic: 'સંગીત ચાલુ કરો',
+    pauseMusic: 'સંગીત બંધ કરો',
+    viewPhoto: 'ફોટો મોટો જુઓ',
+    showPhoto: 'ફોટો જુઓ',
+    goToPhoto: 'ફોટો',
+    previousPhoto: 'પાછલો ફોટો',
+    nextPhoto: 'આગળનો ફોટો',
+    close: 'બંધ કરો',
+  },
+};
+
+/** The photo section. */
+export const MOMENTS = {
+  eyebrow: '',
+  title: 'અમારી યાદગાર પળો',
+  sub: 'અમારી યાદો જુઓ, ફોટો જોવા માટે તેના પર સ્વાઇપ કરો',
+};
+
+/** The honeymoon fund: heading, boarding pass, button and its little joke. */
+export const FUND = {
+  eyebrow: 'ભેટ અને આશીર્વાદ',
+  title: 'અમારા હનીમૂન માટે ભેટ',
+  sub: 'મિસ્ટર અને મિસિસ બનીને અમારી નવી સફરની શરૂઆતમાં સાથ આપજો!',
+  airline: 'એસકે એરવેઝ',
+  pass: 'બોર્ડિંગ પાસ',
+  from: 'મુંબઈ',
+  fromNote: 'અહીંથી',
+  toNote: 'સપનાંની દુનિયા 🌴',
+  passengers: 'મુસાફરો',
+  flight: ['ફ્લાઇટ', 'એસકે ૧૬૦૨'],
+  seat: ['સીટ', 'સાથે સાથે'],
+  gate: ['ગેટ', 'જીવનભર'],
+  travelClass: ['ક્લાસ', 'પહેલો પ્રેમ'],
+  stamp: ['માત્ર આશીર્વાદ', 'કોઈ ભેટ નહીં'],
+  pay: 'UPI દ્વારા પેમેન્ટ કરો',
+  again: 'ફરી પ્રયત્ન કરો 😏',
+  opening: 'તમારી UPI ઍપ ખૂલી રહી છે…',
+  declined: 'પેમેન્ટ નામંજૂર 😌',
+  popupTop: 'આપની ઉપસ્થિતિ એજ સર્વશ્રેષ્ઠ ઉપહાર',
+  popupTitle: 'તમારા આશીર્વાદ જ પૂરતા છે!',
+  popupText: 'અમારી નવી સફરની શરૂઆતમાં તમારો પ્રેમ અને તમારી હાજરી એ જ અમારા માટે સાચી ભેટ છે. તમારો UPI પિન સાચવીને રાખજો 😉',
+  popupButton: 'સારું, ભલે ❤️',
+};
+
+/** The wish lanterns at the very end. */
+export const LANTERN = {
+  release: 'ઈચ્છાનો ફાનસ ઉડાડો',
+  releaseAgain: 'ઈચ્છાનો ફાનસ ઉડાડો',
+  onTheWay: 'તમારા આશીર્વાદ કેવિન અને સાક્ષી સુધી પહોંચી રહ્યા છે',
+  from: (guest: string) => (guest ? `${guest} તરફથી` : 'પ્રેમ સાથે'),
 };
 
 /** The wedding day (Save the Date, main card). */
@@ -122,7 +192,7 @@ export const WELCOME = {
   /** brothers & sisters */
   loveTitle: 'ખૂબ પ્રેમ સાથે',
   loveLine: 'અમારા ભાઈના લગ્નમાં આવવાનું ભૂલતા નહીં હોં!',
-  love: ['Aditi', 'Jugal', 'Hetika', 'Darshil', 'Jigna – Kokil', 'Bhavini – Nihar', 'Bhaumik – Shivani', 'Hetvi'],
+  love: ['અદિતિ', 'જુગલ', 'હેતિકા', 'દર્શિલ', 'જીગના – કોકિલ', 'ભાવિની – નિહાર', 'ભૌમિક – શિવાની', 'હેત્વી'],
   /** the little ones — ✏️ add the kids’ names here (the group stays hidden while the list is empty) */
   kidsTitle: 'With Lots of Mischief',
   kidsLine: 'Mama & Masi’s wedding — we’re ready to dance!',
@@ -133,6 +203,7 @@ export const WELCOME = {
 /** The wedding venue. The map itself is the same as in the English invitation. */
 export const VENUE = {
   ...PLACE,
+  embedUrl: PLACE.embedUrl.replace('hl=en', 'hl=gu'),
   name: 'સેલિબ્રેશન લૉન',
   address: 'લિંક રોડ, મંડપેશ્વર મેટ્રો સ્ટેશનની નીચે, ગણપત પાટીલ નગર, બોરીવલી (પશ્ચિમ), મુંબઈ – ૪૦૦૧૦૩.',
   note: 'વેલેટ પાર્કિંગની સુવિધા રાખવામાં આવી છે.',
@@ -149,16 +220,16 @@ export const HOME_VENUE = {
 
 /** The words on each photo. The photos and their order come from config.ts. */
 const CAPTIONS: Record<string, string> = {
-  '/photos/10.webp': 'Mountains & us',
-  '/photos/5.webp': 'Forever starts here',
-  '/photos/11.webp': 'My favourite stop',
-  '/photos/6.webp': 'On top of the world',
-  '/photos/12.webp': 'Love in the snow',
-  '/photos/7.webp': 'Pizza, pasta & you',
-  '/photos/8.webp': 'My missing piece',
-  '/photos/9.webp': 'Lost in your eyes',
+  '/photos/10.webp': 'પહાડો અને અમે',
+  '/photos/5.webp': 'જન્મોજનમનો સાથ',
+  '/photos/11.webp': 'મારું મનપસંદ સ્થળ',
+  '/photos/6.webp': 'દુનિયાની ટોચ પર',
+  '/photos/12.webp': 'બરફમાં ખીલ્યો પ્રેમ',
+  '/photos/7.webp': 'પિઝા, પાસ્તા અને તું',
+  '/photos/8.webp': 'તારા વિના અધૂરું',
+  '/photos/9.webp': 'તારી આંખોની દુનિયા',
 };
 export const PHOTOS = PICTURES.map((p) => ({ ...p, caption: CAPTIONS[p.src] ?? p.caption }));
 
 /** The closing thank you. */
-export const THANK_YOU = 'Your love, blessings & presence mean the world to us. Thank you for being a part of our forever.';
+export const THANK_YOU = 'તમારા પ્રેમ, આશીર્વાદ અને હાજરી અમારા માટે ખૂબ જ કિંમતી છે. અમારી આ નવી સફરનો ભાગ બનવા બદલ દિલથી આભાર!';

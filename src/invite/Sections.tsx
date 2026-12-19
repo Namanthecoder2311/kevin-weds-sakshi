@@ -104,7 +104,7 @@ export function Families() {
           <div className="absolute inset-[-18%] rounded-full bg-[radial-gradient(closest-side,rgba(243,210,130,0.55),rgba(243,210,130,0))]" aria-hidden />
           <motion.img
             src={ART.ganesh}
-            alt="Shree Ganesh"
+            alt={UI.aria.ganesh}
             className="relative w-[clamp(96px,28vw,128px)] drop-shadow-[0_8px_12px_rgba(120,70,20,0.25)]"
             initial={{ opacity: 0, scale: 0.85, y: 10 }}
             whileInView={{ opacity: 1, scale: 1, y: 0 }}
@@ -182,7 +182,7 @@ export function WeddingDay() {
               transition={{ duration: 0.6, delay: 0.1 + i * 0.12 }}
             >
               <span className="text-2xl" aria-hidden>{e.icon}</span>
-              <p className="mt-1 font-script text-[1.8rem] leading-[1.05] text-[#4a2230]">{e.name}</p>
+              <p className="mt-1 gu-event font-script text-[1.8rem] leading-[1.05] text-[#4a2230]">{e.name}</p>
               {e.meaning && <p className="mt-1 font-serif font-medium text-[0.84rem] leading-snug text-[#5f4045] italic">{e.meaning}</p>}
               <p className="mt-2.5 rounded-full bg-[#9c1f45] px-3 py-1 font-sans text-[0.85rem] font-semibold text-white shadow-[0_6px_14px_-8px_rgba(156,31,69,0.9)]">{e.time}</p>
             </motion.div>
@@ -274,8 +274,8 @@ export function Welcome() {
 }
 
 /* ───────── how to reach: live map, wedding venue or home ───────── */
-const places = ({ VENUE, HOME_VENUE }: Text) => [
-  { id: 'wedding', tab: 'Wedding', title: VENUE.name, lines: [VENUE.address, `🚗 ${VENUE.note}`], embed: VENUE.embedUrl, maps: VENUE.mapsUrl },
+const places = ({ UI, VENUE, HOME_VENUE }: Text) => [
+  { id: 'wedding', tab: UI.aria.weddingMap, title: VENUE.name, lines: [VENUE.address, `🚗 ${VENUE.note}`], embed: VENUE.embedUrl, maps: VENUE.mapsUrl },
   { id: 'home', tab: 'Haldi · Samota · Mehendi', title: HOME_VENUE.name, lines: [HOME_VENUE.label, HOME_VENUE.address, HOME_VENUE.landmark], embed: HOME_VENUE.embedUrl, maps: HOME_VENUE.mapsUrl },
 ].filter((x) => LAYOUT.homeMap || x.id !== 'home');
 
@@ -318,7 +318,7 @@ export function Venue() {
       <Reveal className="mx-auto mt-6 w-[min(90vw,560px)]">
         <div className="rounded-[1.6rem] bg-[linear-gradient(160deg,#f3dfae,#c99c45_50%,#e9c977)] p-[5px] shadow-[0_30px_60px_-30px_rgba(80,40,20,0.7)]">
           <div className="relative overflow-hidden rounded-[1.3rem] bg-[#efe6d6]">
-            <MapFrame key={p.id} title={`Map to ${p.title}`} src={p.embed} />
+            <MapFrame key={p.id} title={`${UI.aria.map} ${p.title}`} src={p.embed} />
           </div>
         </div>
       </Reveal>
@@ -339,12 +339,13 @@ export function Venue() {
 
 /** Google Maps is heavy: it loads when the guest is close to it and has paused, never in the middle of a scroll. */
 function MapFrame({ title, src }: { title: string; src: string }) {
+  const { UI } = useText();
   const ref = useRef<HTMLDivElement>(null);
   const [on, setOn] = useState(false);
   useEffect(() => whenNearAndStill(ref.current!, () => setOn(true)), []);
   return (
     <div ref={ref} className="relative grid aspect-[4/3.4] w-full place-items-center">
-      <span className="font-sans text-[0.9rem] text-[#8c6a3a]">📍 Loading the map…</span>
+      <span className="font-sans text-[0.9rem] text-[#8c6a3a]">📍 {UI.loadingMap}</span>
       {on && <iframe title={title} src={src} referrerPolicy="no-referrer-when-downgrade" className="absolute inset-0 h-full w-full border-0" />}
     </div>
   );
@@ -352,7 +353,7 @@ function MapFrame({ title, src }: { title: string; src: string }) {
 
 /* ───────── thank you (bookend over the painting) ───────── */
 export function ThankYou() {
-  const { NAMES, THANK_YOU } = useText();
+  const { NAMES, THANK_YOU, UI } = useText();
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end end'] });
   const zoom = useTransform(scrollYProgress, [0, 1], [1.2, 1]);
@@ -368,12 +369,12 @@ export function ThankYou() {
       <WishLanterns launches={launches} />
       <div className="relative flex min-h-[100svh] flex-col items-center px-6 pt-[4svh] text-center">
         <Reveal className="w-full max-w-[300px] rounded-[1.6rem] bg-[#fffaf4]/92 px-6 py-5 shadow-[0_20px_50px_-25px_rgba(90,40,30,0.6)] ring-1 ring-[#e6d3b4]">
-          <h2 className="font-script text-5xl text-[#9c1f45]">Thank You</h2>
-          {GUEST && <p className="mt-1 font-serif font-medium text-[1.03rem] text-[#5a3940] italic">Dear {GUEST},</p>}
+          {UI.thankYou && <h2 className="font-script text-5xl text-[#9c1f45]">{UI.thankYou}</h2>}
+          {GUEST && <p className="mt-1 font-serif font-medium text-[1.03rem] text-[#5a3940] italic">{UI.dear(GUEST)}</p>}
           <p className="mt-2 font-serif font-medium text-[0.98rem] leading-relaxed text-[#33242a]">{THANK_YOU}</p>
           <div className="mt-3 flex items-center justify-center gap-3">
-            <p className="font-script text-[1.7rem] leading-tight whitespace-nowrap text-[#9c1f45]">
-              {NAMES.both}
+            <p className="gu-sign font-script text-[1.7rem] leading-tight whitespace-nowrap text-[#9c1f45]">
+              {NAMES.signed}
             </p>
             <WaxSeal className="w-16 shrink-0 drop-shadow-[0_6px_8px_rgba(90,10,30,0.35)]" />
           </div>

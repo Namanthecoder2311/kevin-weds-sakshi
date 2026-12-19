@@ -9,7 +9,7 @@ import type { Living } from './living';
 
 /** `start`: the painting may be set up now. `live`: it is uncovered, so let it move. */
 export function LivingPainting({ className, start, live }: { className?: string; start: boolean; live: boolean }) {
-  const { NAMES } = useText();
+  const { UI } = useText();
   const canvas = useRef<HTMLCanvasElement>(null);
   const [living, setLiving] = useState<Living | null>(null);
 
@@ -50,7 +50,7 @@ export function LivingPainting({ className, start, live }: { className?: string;
 
   return (
     <div className={`relative ${className ?? ''}`}>
-      <img src={ART.cover} alt={`${NAMES.first} and ${NAMES.second} on the palace terrace`} className="absolute inset-0 h-full w-full object-cover object-[50%_72%]" />
+      <img src={ART.cover} alt={UI.aria.painting} className="absolute inset-0 h-full w-full object-cover object-[50%_72%]" />
       <motion.canvas
         ref={canvas}
         className="absolute inset-0 h-full w-full"

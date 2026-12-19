@@ -2,15 +2,11 @@
 import { createContext, useContext } from 'react';
 import * as english from './config';
 import * as gujarati from './config.gu';
-import { INVITED } from './guest';
 
 export type Lang = 'en' | 'gu';
 export type Text = Pick<typeof english, keyof typeof gujarati>;
 
-/** The Gujarati words are written for two guests. On /one and /family the Gujarati button still opens the English copy. */
-export const GUJARATI_READY = INVITED === 'two';
-
-const TEXT: Record<Lang, Text> = { en: english, gu: GUJARATI_READY ? gujarati : english };
+export const TEXT: Record<Lang, Text> = { en: english, gu: gujarati };
 
 export const Language = createContext<Lang>('en');
 
