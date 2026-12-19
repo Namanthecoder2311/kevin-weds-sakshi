@@ -370,7 +370,7 @@ function Countdown() {
   return (
     <div ref={ref}>
       {(done || UI.counting) && <p className="caps-label text-[clamp(0.62rem,2.75vw,0.75rem)]! tracking-[0.24em]! text-[#9a6c22] sm:tracking-[0.42em]!">{done ? UI.dayIsHere : UI.counting}</p>}
-      <p className="mt-1 font-script text-[clamp(2rem,8.5vw,2.8rem)] leading-tight text-[#9c1f45]">{done ? UI.justMarried : WORDS.countdownTo}</p>
+      <p className="gu-count mt-1 font-script text-[clamp(2rem,8.5vw,2.8rem)] leading-tight text-[#9c1f45]">{done ? UI.justMarried : WORDS.countdownTo}</p>
       {!done && (
         <div className="mx-auto mt-5 grid max-w-md grid-cols-4 gap-2 sm:gap-3">
           {parts.map((p, i) => (
@@ -383,7 +383,7 @@ function Countdown() {
           ))}
         </div>
       )}
-      {!done && WORDS.countdownAfter && <p className="mt-5 font-script text-[clamp(2rem,8.5vw,2.8rem)] leading-tight text-[#9c1f45]">{WORDS.countdownAfter}</p>}
+      {!done && WORDS.countdownAfter && <p className="gu-count mt-5 font-script text-[clamp(2rem,8.5vw,2.8rem)] leading-tight text-[#9c1f45]">{WORDS.countdownAfter}</p>}
     </div>
   );
 }

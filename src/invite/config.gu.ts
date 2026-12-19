@@ -27,7 +27,7 @@ export const INVITE = {
   /** before and after the highlighted guests */
   closing: ['ના શુભ લગ્ન પ્રસંગે', 'પધારી નવદંપતીને આશીર્વાદ આપવા હાર્દિક આમંત્રણ આપે છે.'],
   /** by link: /one, /two (and the plain link), /family */
-  invited: { one: 'આપશ્રી', two: 'આપશ્રી / બે જણ', family: 'આપશ્રી સહપરિવાર' },
+  invited: { one: 'આપશ્રી', two: 'આપશ્રી / બે જણ', family: 'સહકુટુંબ' },
   highlight: ['પ્રજ્ઞા હરેશ ગાલા'],
   brideParents: 'શ્રી અશ્વિન વાસનજી સતરા તથા શ્રીમતી અનિતા અશ્વિન સતરા ની સુપુત્રી',
   groomParents: 'સ્વ. હરેશ ચાંપશી ગાલા તથા શ્રીમતી પ્રજ્ઞા હરેશ ગાલા ના સુપુત્ર',
@@ -79,7 +79,7 @@ export const UI = {
   countUnits: ['દિવસ', 'કલાક', 'મિનિટ', 'સેકન્ડ'],
   googleCalendar: 'ગૂગલ કૅલેન્ડર',
   appleCalendar: 'એપલ / આઉટલુક',
-  weddingDay: 'લગ્નનો દિવસ',
+  weddingDay: 'લગ્નના પ્રસંગો',
   directions: 'રસ્તો જુઓ',
   loadingMap: 'નકશો ખૂલી રહ્યો છે…',
   skipIntro: 'આગળ વધો',

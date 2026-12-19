@@ -175,9 +175,9 @@ export const Hero = memo(function Hero({ skip, onOpen, autoOpen = false }: { ski
     };
     const card = () => document.getElementById('invitation')!.getBoundingClientRect();
 
-    // two 3-second scrolls with a short rest at the names between them
-    const toCardEnd = () => glide(() => card().bottom + window.scrollY - window.innerHeight + 92, 3000, 250, () => setMore(true));
-    const toNames = () => glide(() => h * 1.6, 3000, 600, toCardEnd);
+    // two 4-second scrolls with a short rest at the names between them
+    const toCardEnd = () => glide(() => card().bottom + window.scrollY - window.innerHeight + 92, 4000, 250, () => setMore(true));
+    const toNames = () => glide(() => h * 1.6, 4000, 600, toCardEnd);
     timer = window.setTimeout(toNames, 1500);
     return () => {
       stop();

@@ -91,7 +91,7 @@ function Highlighted({ text }: { text: string }) {
 
 /* ───────── the main invitation (from the hand-written draft) ───────── */
 function Parents({ children }: { children: string }) {
-  return <p className="mt-1 font-serif text-[0.98rem] font-semibold text-[#5a3940] italic [text-wrap:balance] sm:text-[1.05rem]">({children})</p>;
+  return <p className="gu-parents mt-1 font-serif text-[0.98rem] font-semibold text-[#5a3940] italic [text-wrap:balance] sm:text-[1.05rem]">({children})</p>;
 }
 
 export function Families() {
