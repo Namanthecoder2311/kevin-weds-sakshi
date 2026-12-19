@@ -16,7 +16,7 @@ export const SIDE = 'groom' as 'bride' | 'groom';
 /** Top of the main invitation: the three blessings in English (same as the Gujarati above the doors). */
 export const INVOCATIONS = ['Shree Vishal Mata Namah', 'Shree Ganeshay Namah', 'Shree Mahaviray Namah'];
 /** Gujarati blessings above the palace doors (left, centre, right). */
-export const BLESSINGS = ['શ્રી વિશાલ માતા નમઃ', 'શ્રી ગણેશાય નમઃ', 'શ્રી મહાવીરાય નમઃ'];
+export const BLESSINGS = ['શ્રી વિશલ માતા નમઃ', 'શ્રી ગણેશાય નમઃ', 'શ્રી મહાવીરાય નમઃ'];
 
 /** Movie-trailer title cards shown before the doors, then the “Play the trailer” button. */
 export const TRAILER = ['A Kevin Production', 'Starring Sakshi', 'Kevin & Sakshi', 'Coming soon to your hearts'];
